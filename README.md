@@ -13,3 +13,4 @@ Atualizado em 15/12/2026: categorias só com desenho/ícone grande sobre fundo c
 Atualizado em 15/12/2026: Admin pode enviar foto/logo de cada categoria (tabela categorias_imagens; sem foto fica o desenho) e empresa sem logo/foto mostra desenho de câmera como "sem imagem".
 Atualizado em 16/12/2026: tela de abertura animada de 4 segundos — desenhos dos comércios saem dos lados e cantos, juntam no meio e formam o nome ACHEI EM CROATÁ (toque pula; só na abertura da sessão).
 Atualizado em 16/12/2026: nova categoria Sorvetes & Açaí (Legítimo Açaí, Açaí Prime, Prime Sorvetes e Sorveteria Que Delícia) e dicas de tamanho em pixels nos campos de imagem do Admin, com as dimensões da imagem escolhida na prévia.
+Atualizado em 16/12/2026: correção da tela de abertura — nome em uma linha só (sem quebra), tamanho responsivo menor no celular e letras alinhadas na mesma linha, para o Á final não ficar abaixo.
