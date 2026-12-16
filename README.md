@@ -23,3 +23,5 @@ Atualizado em 16/12/2026: Admin ganhou a aba Categorias — o administrador cria
 Atualizado em 16/12/2026: novas categorias fixas vazias ("Em breve"): Imobiliárias & Corretores, Advogados & Jurídico, Clínicas & Dentistas, Veterinários, Papelarias & Gráficas, Floriculturas & Presentes, Hotéis & Pousadas, Igrejas, Funerárias, Vidraçarias & Serralherias, Eletricistas & Encanadores e Fotógrafos & Filmagem.
 Atualizado em 16/12/2026: correção do WhatsApp do administrador ("Fale com a gente") — o link vai com o nono dígito (wa.me/5588988788133) e abre direto na conversa; as empresas do DDD 88 continuam sem o 9.
 Atualizado em 16/12/2026: número do administrador corrigido para (88) 98878-8133 (estava com dígitos trocados, por isso o WhatsApp pedia para convidar); exibição e link "Fale com a gente" atualizados.
+
+Atualizado em 16/12/2026: ícones do app nos celulares (PWA) trocados pela nova logo circular verde/âmbar com o nome ACHEI EM CROATÁ / GUIA COMERCIAL (icons/icon-192.png, icon-512.png e apple-touch-icon.png).
