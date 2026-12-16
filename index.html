@@ -411,12 +411,12 @@ function aplicarCategoriasDb(){
   CATEGORIAS.sort(function(a,b){return a.name.localeCompare(b.name,'pt-BR');});
 }
 /* Contato do administrador — só para as empresas. Não entra no compartilhamento.
-   Exceção à regra do nono dígito abaixo: a conta do administrador está registrada
-   COM o 9, então o link dele vai com o 9 (wa.me/5588988878133); sem o 9 o WhatsApp
-   não reconhecia a conta e pedia para convidar (testado pelo Evander em 16/12/2026).
+   Número certo confirmado pelo Evander em 16/12/2026: (88) 98878-8133 (antes
+   os dígitos estavam trocados e o WhatsApp pedia para convidar).
+   O link dele vai com o nono dígito (wa.me/5588988788133).
    As empresas continuam sem o 9 no DDD 88. */
-var ADMIN_WHATSAPP_DISPLAY = "(88) 98887-8133";
-var ADMIN_WHATSAPP_URL = "https://wa.me/5588988878133?text=" + encodeURIComponent("Olá, Evander Lima! Quero falar sobre minha empresa no ACHEI EM CROATÁ.");
+var ADMIN_WHATSAPP_DISPLAY = "(88) 98878-8133";
+var ADMIN_WHATSAPP_URL = "https://wa.me/5588988788133?text=" + encodeURIComponent("Olá, Evander Lima! Quero falar sobre minha empresa no ACHEI EM CROATÁ.");
 /* Compartilhar compartilha o link do app, sem telefone de contato. */
 var SHARE_TITLE = "ACHEI EM CROATÁ — Guia comercial de Croatá";
 var SHARE_TEXT = "Conheça o ACHEI EM CROATÁ, o guia comercial de Croatá: empresas, WhatsApp, endereços e como chegar, sem cadastro.";
