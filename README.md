@@ -16,3 +16,4 @@ Atualizado em 16/12/2026: nova categoria Sorvetes & Açaí (Legítimo Açaí, A�
 Atualizado em 16/12/2026: correção da tela de abertura — nome em uma linha só (sem quebra), tamanho responsivo menor no celular e letras alinhadas na mesma linha, para o Á final não ficar abaixo.
 Atualizado em 16/12/2026: tela de abertura refeita — nome ACHEI EM CROATÁ em curva de U dentro do anel de ícones dos comércios, letras surgindo em sequência já na curva.
 Atualizado em 16/12/2026: tela de abertura agora dura 6 segundos no total, com a coreografia esticada proporcionalmente e pausa com tudo montado antes de sair (toque continua pulando).
+Atualizado em 16/12/2026: foto/logo do carrossel de destaques ocupando o quadro inteiro (logo inteira sem deformar, foto cobrindo tudo, câmera maior) e quadro do destaque um pouco mais alto.
