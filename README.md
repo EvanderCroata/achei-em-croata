@@ -5,3 +5,11 @@ Guia comercial de Croatá/CE. Site publicado no Netlify; empresas no Supabase.
 Atualizado em 15/12/2026: categorias em ordem alfabética, Academias e Contabilidade.
 
 Atualizado em 15/12/2026: site ligado ao Supabase (projeto achei-em-croata) — empresas vêm da tabela public.empresas e o Admin edita direto no site, valendo na hora para os clientes.
+
+Atualizado em 15/12/2026: Admin com upload de logomarca e foto das empresas (Supabase Storage, bucket empresas) e promoções em evidência no carrossel, cartão e ficha.
+Galeria de fotos da fachada e dos produtos na ficha da empresa, com ampliação ao tocar.
+Atualizado em 15/12/2026: nova categoria Provedores de Internet, com DigitalNET Telecom, Croatá Net, Online Net, Guaraciaba Net e Ceará Net Telecom.
+Atualizado em 15/12/2026: categorias só com desenho/ícone grande sobre fundo colorido, sem fotos por enquanto (inclusive na reserva de empresas sem logo/foto); logos, fotos e galeria reais das empresas continuam.
+Atualizado em 15/12/2026: Admin pode enviar foto/logo de cada categoria (tabela categorias_imagens; sem foto fica o desenho) e empresa sem logo/foto mostra desenho de câmera como "sem imagem".
+Atualizado em 16/12/2026: tela de abertura animada de 4 segundos — desenhos dos comércios saem dos lados e cantos, juntam no meio e formam o nome ACHEI EM CROATÁ (toque pula; só na abertura da sessão).
+Atualizado em 16/12/2026: nova categoria Sorvetes & Açaí (Legítimo Açaí, Açaí Prime, Prime Sorvetes e Sorveteria Que Delícia) e dicas de tamanho em pixels nos campos de imagem do Admin, com as dimensões da imagem escolhida na prévia.
