@@ -410,9 +410,13 @@ function aplicarCategoriasDb(){
   CATEGORIAS=Object.keys(byKey).map(function(k){return byKey[k];});
   CATEGORIAS.sort(function(a,b){return a.name.localeCompare(b.name,'pt-BR');});
 }
-/* Contato do administrador — só para as empresas. Não entra no compartilhamento. */
+/* Contato do administrador — só para as empresas. Não entra no compartilhamento.
+   Exceção à regra do nono dígito abaixo: a conta do administrador está registrada
+   COM o 9, então o link dele vai com o 9 (wa.me/5588988878133); sem o 9 o WhatsApp
+   não reconhecia a conta e pedia para convidar (testado pelo Evander em 16/12/2026).
+   As empresas continuam sem o 9 no DDD 88. */
 var ADMIN_WHATSAPP_DISPLAY = "(88) 98887-8133";
-var ADMIN_WHATSAPP_URL = "https://wa.me/" + whatsappNumber(ADMIN_WHATSAPP_DISPLAY) + "?text=" + encodeURIComponent("Olá, Evander Lima! Quero falar sobre minha empresa no ACHEI EM CROATÁ.");
+var ADMIN_WHATSAPP_URL = "https://wa.me/5588988878133?text=" + encodeURIComponent("Olá, Evander Lima! Quero falar sobre minha empresa no ACHEI EM CROATÁ.");
 /* Compartilhar compartilha o link do app, sem telefone de contato. */
 var SHARE_TITLE = "ACHEI EM CROATÁ — Guia comercial de Croatá";
 var SHARE_TEXT = "Conheça o ACHEI EM CROATÁ, o guia comercial de Croatá: empresas, WhatsApp, endereços e como chegar, sem cadastro.";
@@ -426,7 +430,8 @@ function meta(cat){for(var i=0;i<CATEGORIAS.length;i++)if(CATEGORIAS[i].name===c
 /* No DDD 88 (e nos demais DDDs fora de SP/RJ/ES) o WhatsApp guarda a conta sem o nono
    dígito: link com o 9 (wa.me/55889...) não reconhece a conta e pede para convidar.
    Sem o 9 (wa.me/5588...) abre direto na conversa. Só o link muda: o número exibido
-   na ficha e o botão Ligar continuam com o 9, como se disca. */
+   na ficha e o botão Ligar continuam com o 9, como se disca.
+   Exceção: o WhatsApp do administrador (ADMIN_WHATSAPP_URL acima) vai COM o 9. */
 function whatsappNumber(raw){
   var d=digits(raw);
   if(d.indexOf("55")===0&&d.length>=12)d=d.slice(2);
