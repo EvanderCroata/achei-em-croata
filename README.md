@@ -17,3 +17,4 @@ Atualizado em 16/12/2026: correção da tela de abertura — nome em uma linha s
 Atualizado em 16/12/2026: tela de abertura refeita — nome ACHEI EM CROATÁ em curva de U dentro do anel de ícones dos comércios, letras surgindo em sequência já na curva.
 Atualizado em 16/12/2026: tela de abertura agora dura 6 segundos no total, com a coreografia esticada proporcionalmente e pausa com tudo montado antes de sair (toque continua pulando).
 Atualizado em 16/12/2026: foto/logo do carrossel de destaques ocupando o quadro inteiro (logo inteira sem deformar, foto cobrindo tudo, câmera maior) e quadro do destaque um pouco mais alto.
+Atualizado em 16/12/2026: carrossel de destaques com imagem limpa (nome, categoria e endereço numa faixa abaixo da imagem, sem letras por cima) e correção do destaque no Admin — desmarcar grava featured=false conferido no banco e reflete na hora; a lista de reserva não traz mais destaques antigos.
