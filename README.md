@@ -15,3 +15,4 @@ Atualizado em 16/12/2026: tela de abertura animada de 4 segundos — desenhos do
 Atualizado em 16/12/2026: nova categoria Sorvetes & Açaí (Legítimo Açaí, Açaí Prime, Prime Sorvetes e Sorveteria Que Delícia) e dicas de tamanho em pixels nos campos de imagem do Admin, com as dimensões da imagem escolhida na prévia.
 Atualizado em 16/12/2026: correção da tela de abertura — nome em uma linha só (sem quebra), tamanho responsivo menor no celular e letras alinhadas na mesma linha, para o Á final não ficar abaixo.
 Atualizado em 16/12/2026: tela de abertura refeita — nome ACHEI EM CROATÁ em curva de U dentro do anel de ícones dos comércios, letras surgindo em sequência já na curva.
+Atualizado em 16/12/2026: tela de abertura agora dura 6 segundos no total, com a coreografia esticada proporcionalmente e pausa com tudo montado antes de sair (toque continua pulando).
