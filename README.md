@@ -41,3 +41,5 @@ Atualizado em 16/12/2026: pino da logomarca colado em cima do "I" de ACHEI (pont
 Atualizado em 16/12/2026: correção definitiva da logomarca — o pino de localização laranja fica DO LADO do "I" de ACHEI, colado na lateral direita da letra, com a ponta para baixo ao lado do I (não em cima), igual ao print aprovado; vale para a logo embutida no topo do app e para os ícones dos celulares (PWA). Só a logo: design, Admin e todas as funções iguais.
 
 Atualizado em 17/12/2026: logomarca oficial do Evander em alta qualidade (ACHEI com pino do lado do I, EM CROATÁ, Guia Comercial, fundo azul royal) no topo do app e nos ícones dos celulares (PWA). Só a logo: Admin, destaque em cima e todas as funções iguais.
+
+Atualizado em 17/12/2026: correção de contraste na faixa de informações do carrossel "Em destaque" — fundo branco/azul-claro com borda laranja, nome da empresa em azul royal escuro e categoria/endereço legíveis; reforço de contraste também nos selos de categoria, cartões, ficha, busca, quadradinhos e rodapé. Só cores: Admin, destaque em cima e todas as funções iguais.

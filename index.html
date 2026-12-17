@@ -532,6 +532,32 @@ footer .f-brand .amber{color:#e56a00}
 .brandlogo{display:block;width:min(350px,80vw);height:auto;margin:0 auto}
 .brandbtn{flex-direction:column;align-items:center}
 .banner-inner{padding-bottom:2.4rem}
+
+/* ===== Correção de contraste (17/12/2026): informações do destaque
+   legíveis sobre faixa clara, sem perder o azul royal + laranja. ===== */
+.slide-media{background:#eaf1fe}
+.slide-btn.has-logo{background:#ffffff}
+.slide-caption{background:linear-gradient(180deg,#ffffff 0%,#eef4ff 100%);color:#0b1e3f;border-top:4px solid #ff7a00;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.slide-caption .slide-name{color:#082f7d;text-shadow:none}
+.slide-caption .slide-meta{color:#334155;font-weight:700}
+.slide-caption .slide-cat,.cat-chip{background:#eaf1fe !important;color:#0b3fa8 !important;border:1px solid #c7dbfc}
+.searchbox input::placeholder{color:#52677f;opacity:1}
+.cat-tile{background:linear-gradient(155deg,color-mix(in srgb,var(--cat-fg,#475569) 88%,#fff) 0%,var(--cat-fg,#475569) 52%,color-mix(in srgb,var(--cat-fg,#475569) 76%,#000) 100%)}
+.cat-tile-name{text-shadow:0 1px 3px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.28)}
+.cat-tile-count{background:rgba(255,255,255,.97);color:#082f7d}
+.biz-name,.sheet-body h2,.empty-card h2{color:#082f7d}
+.biz-line,.biz-desc,.sheet-desc,.detail-row dt,.list-count,.cat-hint,.empty-card p,.admin-sub,.admin-img-field .hint,.admin-img-size,.admin-img-dims{color:#43597a}
+.detail-row dd{color:#0b1e3f}
+.btn-outline,.chip-btn{color:#082f7d}
+.contact-strip .strip-text{color:#0b1e3f}
+footer,.home-sheet footer{color:#43597a}
+footer .f-brand,.home-sheet footer .f-brand{color:#082f7d}
+@media(prefers-color-scheme:dark){
+.promo-box{background:linear-gradient(135deg,#fef2f2,#fff7ed);color:#991b1b}
+.promo-section{background:linear-gradient(135deg,#fef2f2,#fff7ed)}
+.promo-section h3{color:#b91c1c}
+.promo-section p{color:#7f1d1d}
+}
 </style>
 
 <link rel="manifest" href="/manifest.json">
