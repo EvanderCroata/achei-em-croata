@@ -2163,5 +2163,14 @@ new MutationObserver(colocar).observe(document.body,{childList:true,subtree:true
 colocar();
 })();
 </script>
+
+<!-- Celular: categorias cabendo na tela toda, sem pinçar -->
+<style>
+html,body{overflow-x:hidden;max-width:100%}
+.cat-grid{width:100%;max-width:100%}
+.cat-grid li{min-width:0}
+.cat-card.cat-tile{min-width:0;max-width:100%}
+.cat-tile-name{width:auto;max-width:100%}
+</style>
 </body>
 </html>
