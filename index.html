@@ -2139,5 +2139,29 @@ b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})
 .cat-tile-name{margin-top:auto;font-size:clamp(.68rem,2.85vw,.88rem);line-height:1.16;overflow-wrap:normal;word-break:normal;hyphens:none;-webkit-hyphens:none}
 @media(min-width:640px){.cat-card.cat-tile{min-height:11.6rem}.cat-tile-img{width:min(82%,6.2rem)}}
 </style>
+
+<!-- Abertura: logo centralizada no círculo do slogan -->
+<style>
+.splash-logo-img{left:52.2%}
+</style>
+
+<!-- Quadradinho "Sua empresa aqui!" preenchendo o espaço vazio das categorias -->
+<style>
+#tile-sua-empresa{text-decoration:none;color:#fff}
+#tile-sua-empresa .megafone{font-size:3.4rem;line-height:1;filter:drop-shadow(0 5px 7px rgba(0,0,0,.30))}
+</style>
+<script>
+(function(){
+function colocar(){
+  var grid=document.querySelector(".cat-grid");
+  if(!grid||document.getElementById("tile-sua-empresa"))return;
+  var li=document.createElement("li");
+  li.innerHTML='<a id="tile-sua-empresa" class="cat-card cat-tile" style="--cat-fg:#f97316;--cat-bg:#f97316" target="_blank" rel="noopener" aria-label="Sua empresa aqui! Fale com a gente no WhatsApp" href="https://wa.me/5588988788133?text='+encodeURIComponent("Olá! Quero colocar minha empresa no ACHEI EM CROATÁ.")+'"><span class="cat-tile-icon"><span class="megafone">📣</span></span><span class="cat-tile-name">Sua empresa aqui!</span></a>';
+  grid.appendChild(li);
+}
+new MutationObserver(colocar).observe(document.body,{childList:true,subtree:true});
+colocar();
+})();
+</script>
 </body>
 </html>
