@@ -2142,7 +2142,7 @@ b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})
 
 <!-- Abertura: logo centralizada no círculo do slogan -->
 <style>
-.splash-logo-img{left:52.2%}
+.splash-logo-img{left:50.8%}
 </style>
 
 <!-- Quadradinho "Sua empresa aqui!" preenchendo o espaço vazio das categorias -->
@@ -2171,6 +2171,12 @@ html,body{overflow-x:hidden;max-width:100%}
 .cat-grid li{min-width:0}
 .cat-card.cat-tile{min-width:0;max-width:100%}
 .cat-tile-name{width:auto;max-width:100%}
+</style>
+
+<!-- Celular: grade de 4 colunas cabendo em 100% da tela -->
+<style>
+@media(max-width:639px){.cat-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:.5rem}}
+.cat-tile-name{overflow-wrap:break-word}
 </style>
 </body>
 </html>
