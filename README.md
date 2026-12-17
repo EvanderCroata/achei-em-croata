@@ -43,3 +43,7 @@ Atualizado em 16/12/2026: correção definitiva da logomarca — o pino de local
 Atualizado em 17/12/2026: logomarca oficial do Evander em alta qualidade (ACHEI com pino do lado do I, EM CROATÁ, Guia Comercial, fundo azul royal) no topo do app e nos ícones dos celulares (PWA). Só a logo: Admin, destaque em cima e todas as funções iguais.
 
 Atualizado em 17/12/2026: correção de contraste na faixa de informações do carrossel "Em destaque" — fundo branco/azul-claro com borda laranja, nome da empresa em azul royal escuro e categoria/endereço legíveis; reforço de contraste também nos selos de categoria, cartões, ficha, busca, quadradinhos e rodapé. Só cores: Admin, destaque em cima e todas as funções iguais.
+
+Atualizado em 17/12/2026: botão de tema claro/escuro (sol/lua discreto no topo, à esquerda; Admin continua à direita) — tema escuro azul-marinho combinando com azul royal + laranja, cartões escuros e textos claros legíveis, quadradinhos das categorias mantendo azul/laranja e destaque legível; a escolha fica lembrada no aparelho (localStorage) e, na primeira vez, segue a preferência do sistema. Só visual: logo oficial, destaque em cima, Admin e todas as funções iguais.
+
+Atualizado em 17/12/2026: removidos os selos "Sem Cadastro", "Sem Login" e "Como Chegar" do topo da home (a informação já está dentro do app); o carrossel "Em destaque" agora abre a folha logo abaixo da busca, sem buraco. Só visual: logo oficial, botão de tema, Admin, busca, categorias, contato, Compartilhar e todas as funções iguais.
