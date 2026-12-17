@@ -638,6 +638,38 @@ html[data-theme="dark"] #splash-achei{background:radial-gradient(120% 90% at 50%
 .home-sheet>.featured-band:first-child{margin-top:0}
 .home-sheet>div:first-child{margin-top:0 !important}
 .home-sheet>.h-title:first-child{margin-top:0}
+
+/* ===== Bairros da sede e distritos oficiais (17/12/2026) =====
+   Chips de filtro nas listas/busca e lista de escolha no Admin,
+   no azul royal + laranja, legíveis nos temas claro e escuro. */
+.locality-filter{margin-top:1rem;padding:.85rem;border:1.5px solid rgba(11,63,168,.16);border-radius:20px;background:linear-gradient(180deg,#ffffff,#eef4ff);box-shadow:0 8px 24px rgba(11,63,168,.10)}
+.locality-filter-head{display:flex;align-items:center;gap:.45rem;margin:0 0 .65rem;color:#082f7d;font-family:"Archivo",system-ui,sans-serif;font-size:.86rem;font-weight:900;letter-spacing:.01em}
+.locality-filter-head .ic{color:#ff7a00}
+.locality-groups{display:grid;gap:.55rem}
+.locality-group{display:flex;align-items:center;gap:.5rem;min-width:0}
+.locality-group-label{flex:0 0 6.7rem;color:#43597a;font-size:.72rem;font-weight:900;line-height:1.15;text-transform:uppercase;letter-spacing:.04em}
+.locality-chips{display:flex;gap:.45rem;min-width:0;overflow-x:auto;padding:.15rem .1rem .35rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.locality-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:.38rem;min-height:2.35rem;padding:.48rem .72rem;border:1.5px solid #b9cdf3;border-radius:999px;background:#fff;color:#082f7d;font-size:.84rem;font-weight:800;line-height:1;box-shadow:0 3px 10px rgba(11,63,168,.08);transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.locality-chip:hover:not(:disabled){border-color:#ff7a00;transform:translateY(-1px)}
+.locality-chip:focus-visible{outline:3px solid rgba(255,122,0,.55);outline-offset:2px}
+.locality-chip .locality-count{display:inline-flex;align-items:center;justify-content:center;min-width:1.35rem;height:1.35rem;padding:0 .3rem;border-radius:999px;background:#eaf1fe;color:#0b3fa8;font-size:.72rem;font-weight:900}
+.locality-chip.active{border-color:transparent;background:linear-gradient(135deg,#ff8a00,#f97316);color:#fff;box-shadow:0 7px 18px rgba(249,115,22,.32)}
+.locality-chip.active .locality-count{background:rgba(255,255,255,.96);color:#9a3412}
+.locality-chip:disabled{cursor:not-allowed;opacity:.46;box-shadow:none}
+.locality-chip:disabled .locality-count{background:#eef2f7;color:#64748b}
+.admin-locality-hint{display:block;margin-top:.35rem;color:#43597a;font-size:.78rem;font-weight:600;line-height:1.35}
+html[data-theme="dark"] .locality-filter{border-color:#2a4480;background:linear-gradient(180deg,#0d214d,#081a3d);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+html[data-theme="dark"] .locality-filter-head{color:#f4f7ff}
+html[data-theme="dark"] .locality-group-label{color:#c2d0ee}
+html[data-theme="dark"] .locality-chip{border-color:#35579e;background:#162f61;color:#f4f7ff;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+html[data-theme="dark"] .locality-chip .locality-count{background:#0b3fa8;color:#dbeafe}
+html[data-theme="dark"] .locality-chip.active{border-color:transparent;background:linear-gradient(135deg,#ff8a00,#ea580c);color:#fff}
+html[data-theme="dark"] .locality-chip.active .locality-count{background:#fff;color:#9a3412}
+html[data-theme="dark"] .locality-chip:disabled{opacity:.42}
+html[data-theme="dark"] .locality-chip:disabled .locality-count{background:#0d214d;color:#93a8d4}
+html[data-theme="dark"] .admin-locality-hint{color:#c2d0ee}
+@media(max-width:560px){.locality-filter{padding:.75rem}.locality-group{display:block}.locality-group-label{display:block;margin:0 0 .3rem}.locality-chips{margin:0 -.15rem;padding-left:.15rem;padding-right:.15rem}}
+@media(prefers-reduced-motion:reduce){.locality-chip{transition:none}}
 </style>
 
 <link rel="manifest" href="/manifest.json">
@@ -752,6 +784,76 @@ function catVars(c){return "--cat-fg:"+(c.fg||"#475569")+";--cat-bg:"+(c.bg||"#E
 function catMedal(name,small){return '<span class="cat-medal'+(small?" sm":"")+'">'+icon(name,small?26:46)+"</span>";}
 function icon(name,size,fill){return '<svg class="ic" width="'+(size||18)+'" height="'+(size||18)+'" viewBox="0 0 24 24" fill="'+(fill?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||"")+"</svg>";}
 function normalize(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
+/* Bairros da sede e distritos oficiais de Croatá/CE — só os oficiais.
+   Bairros da sede: Lei municipal nº 488/2019 (criação, denominação e
+   delimitação de bairros na sede) — Canaã, Centro, Caroba, São Sebastião,
+   Nossa Senhora das Dores e Cristo Rei (aqui em ordem alfabética).
+   Distritos: Lei Orgânica (Emenda 001/2025) / IBGE — a Sede
+   (distrito-sede, para empresa da sede sem bairro definido) + os
+   7 distritos rurais oficiais. */
+var BAIRROS_SEDE=["Canaã","Caroba","Centro","Cristo Rei","Nossa Senhora das Dores","São Sebastião"];
+var DISTRITOS=["Sede","Barra do Sotero","Betânia","Lagoa da Cruz","Repartição","Santa Tereza","São Roque","Vista Alegre"];
+var LOCALIDADES_OFICIAIS=BAIRROS_SEDE.concat(DISTRITOS);
+function canonicalLocalidade(value){
+  var key=normalize(value||"").trim().replace(/\s+/g," ");
+  if(!key)return "";
+  for(var i=0;i<LOCALIDADES_OFICIAIS.length;i++){
+    if(normalize(LOCALIDADES_OFICIAIS[i])===key)return LOCALIDADES_OFICIAIS[i];
+  }
+  return "";
+}
+function localidadeTipo(value){
+  var canonical=canonicalLocalidade(value);
+  if(!canonical)return "";
+  return BAIRROS_SEDE.indexOf(canonical)>-1?"bairro da sede":"distrito";
+}
+function matchesLocalidade(b,selected){
+  if(!selected)return true;
+  var canonical=canonicalLocalidade(selected);
+  if(!canonical)return false;
+  var field=normalize((b&&b.neighborhood)||"").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+  var wanted=normalize(canonical).replace(/[^a-z0-9]+/g," ").trim();
+  if(!field)return false;
+  /* Aceita o valor exato e formas cadastradas como "Distrito de Betânia"
+     ou "Centro, Croatá", sempre sem acento/caixa. */
+  return field===wanted || (" "+field+" ").indexOf(" "+wanted+" ")>-1;
+}
+function localityCounts(list){
+  var counts={};
+  LOCALIDADES_OFICIAIS.forEach(function(name){counts[name]=0;});
+  (list||[]).forEach(function(b){
+    LOCALIDADES_OFICIAIS.forEach(function(name){
+      if(matchesLocalidade(b,name))counts[name]+=1;
+    });
+  });
+  return counts;
+}
+function localityChipHtml(name,count,selected){
+  var active=(selected||"")===name;
+  var disabled=!active&&count===0;
+  var label=name===""?"Todos":name;
+  return '<button type="button" class="locality-chip'+(active?" active":"")+'" data-action="locality-filter" data-locality="'+esc(name)+'"'
+    +(active?' aria-pressed="true"':' aria-pressed="false"')
+    +(disabled?' disabled aria-disabled="true" title="Nenhuma empresa nesta lista em '+esc(label)+'"':'')
+    +' aria-label="Filtrar por '+(name===""?"todos os bairros e distritos":esc(label))+': '+count+(count===1?" empresa":" empresas")+'">'
+    +esc(label)+'<span class="locality-count" aria-hidden="true">'+count+'</span></button>';
+}
+function localityFilterHtml(baseList,selected){
+  var counts=localityCounts(baseList);
+  var html='<section class="locality-filter" aria-label="Filtrar por bairro ou distrito">'
+    +'<p class="locality-filter-head">'+icon("map-pin",16)+'Filtrar por bairro ou distrito</p>'
+    +'<div class="locality-groups">'
+    +'<div class="locality-group"><span class="locality-group-label">Todos</span><div class="locality-chips">'
+    +localityChipHtml("",baseList.length,selected||"")
+    +'</div></div>'
+    +'<div class="locality-group"><span class="locality-group-label">Bairros da sede</span><div class="locality-chips">';
+  BAIRROS_SEDE.forEach(function(name){html+=localityChipHtml(name,counts[name]||0,selected||"");});
+  html+='</div></div><div class="locality-group"><span class="locality-group-label">Distritos</span><div class="locality-chips">';
+  DISTRITOS.forEach(function(name){html+=localityChipHtml(name,counts[name]||0,selected||"");});
+  html+='</div></div></div></section>';
+  return html;
+}
+
 function digits(v){return String(v||"").replace(/\D/g,"");}
 function meta(cat){for(var i=0;i<CATEGORIAS.length;i++)if(CATEGORIAS[i].name===cat)return CATEGORIAS[i];return{name:cat,icon:"store",fg:"#0B7A5C",bg:"#D1FAE5",img:""};}
 /* No DDD 88 (e nos demais DDDs fora de SP/RJ/ES) o WhatsApp guarda a conta sem o nono
@@ -831,7 +933,9 @@ function sorted(list){var arr=list.slice();arr.sort(function(a,b){
 function searchResults(q){
   var needle=normalize(q.trim()),nd=digits(q);if(!needle)return[];
   return EMPRESAS.filter(function(b){
-    var hay=normalize([b.name,b.category,b.description,b.address,b.neighborhood,b.phone,b.instagram,b.hours,b.email,b.website,b.promotions,b.ownerName].join(" "));
+    var localidade=canonicalLocalidade(b.neighborhood);
+    var localidadeBusca=localidade?(localidadeTipo(localidade)==="distrito"?("distrito "+localidade+" localidade "+localidade):("bairro "+localidade+" bairro da sede "+localidade+" localidade "+localidade)):"";
+    var hay=normalize([b.name,b.category,b.description,b.address,b.neighborhood,localidadeBusca,b.phone,b.instagram,b.hours,b.email,b.website,b.promotions,b.ownerName].join(" "));
     if(hay.indexOf(needle)>-1)return true;
     if(nd.length>=3&&digits(b.phone).indexOf(nd)>-1)return true;
     return false;});
@@ -1002,14 +1106,20 @@ function bizCardHtml(b){
   return html;
 }
 function renderList(state){
-  var list=sorted(listFor(state)),title=listTitle(state);
+  var baseList=listFor(state);
+  var canFilterLocality=state.kind==="category"||state.kind==="search";
+  var selectedLocality=canFilterLocality?canonicalLocalidade(state.locality||""):"";
+  var filteredList=selectedLocality?baseList.filter(function(b){return matchesLocalidade(b,selectedLocality);}):baseList;
+  var list=sorted(filteredList),title=listTitle(state);
   var countText=list.length===1?"1 empresa":list.length+" empresas";
+  if(selectedLocality)countText+=" em "+selectedLocality;
   if(state.kind==="search"&&state.query)countText+=" para “"+state.query+"”";
   var html='<div class="list-head">'
     +'<button type="button" class="pill-btn btn-surface" data-action="back" aria-label="Voltar para o início, nas categorias">'+icon("arrow-left",16)+"Início</button>"
     +'<div style="min-width:0"><h1>'+esc(title)+'</h1><p class="list-count" role="status">'+esc(countText)+"</p></div></div>";
   html+='<div class="list-actions"><button type="button" class="pill-btn btn-green" data-action="home">'+icon("home",19)+"Voltar ao início</button>"+shareButtonHtml()+"</div>";
   html+=contactStripHtml();
+  if(canFilterLocality)html+=localityFilterHtml(baseList,selectedLocality);
   if(list.length){
     html+='<div class="sort-row"><label>Ordenar<select id="sort-select" aria-label="Ordenar empresas">'
       +'<option value="featured"'+(sortMode==="featured"?" selected":"")+">Destaques primeiro</option>"
@@ -1019,10 +1129,12 @@ function renderList(state){
     html+='<button type="button" class="back-bottom" data-action="home">'+icon("home",19)+"Voltar ao início</button>";
   }else{
     var isSearch=state.kind==="search";
+    var filteredEmpty=!!selectedLocality&&baseList.length>0;
     html+='<div class="empty-card">'+icon("store",36)
-      +"<h2>"+(isSearch?"Nenhuma empresa encontrada":"Ainda não há empresas aqui")+"</h2>"
-      +"<p>"+(isSearch?"Nada bate com essa busca. Confira a escrita ou volte para as categorias.":"Em breve você encontra aqui as empresas desta categoria. Volte em breve ou veja outra categoria.")+"</p>"
+      +"<h2>"+(filteredEmpty?"Nenhuma empresa em "+esc(selectedLocality):isSearch?"Nenhuma empresa encontrada":"Ainda não há empresas aqui")+"</h2>"
+      +"<p>"+(filteredEmpty?"Nesta lista ainda não há empresa cadastrada nesse bairro/distrito. Toque em Todos para ver todas.":isSearch?"Nada bate com essa busca. Confira a escrita ou volte para as categorias.":"Em breve você encontra aqui as empresas desta categoria. Volte em breve ou veja outra categoria.")+"</p>"
       +'<div class="empty-actions"><button type="button" class="pill-btn btn-outline" data-action="home">'+icon("arrow-left",15)+"Voltar ao início</button>"
+      +(filteredEmpty?'<button type="button" class="pill-btn btn-outline" data-action="locality-filter" data-locality="">Ver todos</button>':"")
       +(isSearch?'<button type="button" class="pill-btn btn-outline" data-action="clear-search">Limpar busca</button>':"")
       +"</div></div>";
   }
@@ -1030,6 +1142,11 @@ function renderList(state){
   app.innerHTML=html;
   var sel=document.getElementById("sort-select");
   if(sel)sel.addEventListener("change",function(){sortMode=sel.value;renderList(state);});
+  var activeChip=app.querySelector(".locality-chip.active");
+  if(activeChip&&activeChip.parentElement){
+    var chipBox=activeChip.parentElement,chipRect=activeChip.getBoundingClientRect(),boxRect=chipBox.getBoundingClientRect();
+    chipBox.scrollLeft+=chipRect.left-boxRect.left-(boxRect.width-chipRect.width)/2;
+  }
 }
 
 function detailRow(iconName,label,value){
@@ -1104,6 +1221,15 @@ document.addEventListener("click",function(e){
   else if(action==="back")goBack();
   else if(action==="home")goHome();
   else if(action==="clear-search"){syncSearch("");goHome();}
+  else if(action==="locality-filter"){
+    if(current.screen!=="list"||(current.kind!=="category"&&current.kind!=="search"))return;
+    var next={screen:"list",kind:current.kind,category:current.category,query:current.query,locality:canonicalLocalidade(el.getAttribute("data-locality")||"")};
+    current=next;
+    try{history.replaceState({view:current,depth:depth},"");}catch(err){}
+    renderList(current);
+    var chip=app.querySelector('.locality-chip[data-locality="'+(next.locality||"")+'"]');
+    if(chip)chip.focus({preventScroll:true});
+  }
   else if(action==="car-prev")carGoTo(carouselIndex-1);
   else if(action==="car-next")carGoTo(carouselIndex+1);
   else if(action==="car-dot")carGoTo(Number(el.getAttribute("data-index")));
@@ -1124,7 +1250,7 @@ searchInput.addEventListener("input",function(){
     if(current.screen!=="home"){current={screen:"home"};try{history.replaceState({view:current,depth:depth},"");}catch(err){}render();}
     return;
   }
-  var state={screen:"list",kind:"search",query:q};
+  var state={screen:"list",kind:"search",query:q,locality:(current.screen==="list"&&(current.kind==="search"||current.kind==="category"))?canonicalLocalidade(current.locality||""):""};
   if(current.screen==="home")navigate(state,true);
   else{current=state;try{history.replaceState({view:state,depth:depth},"");}catch(err){}render();}
 });
@@ -1441,6 +1567,35 @@ function showAdminCategoriasManage(editCat){
     });
   });
 }
+
+function neighborhoodFieldHtml(value){
+  var raw=String(value||"").trim();
+  var canonical=canonicalLocalidade(raw);
+  /* Só bairros da sede e distritos oficiais (Lei nº 488/2019 + distritos).
+     Valor antigo fora da lista não é apagado: aparece como opção atual
+     selecionada, para preservar o cadastro; não dá para digitar um novo. */
+  var isLegacy=!!raw&&!canonical;
+  function option(name){
+    return '<option value="'+esc(name)+'"'+(canonical===name?" selected":"")+">"+esc(name)+"</option>";
+  }
+  var html='<label class="admin-field">Bairro / distrito'
+    +'<select id="af-neighborhood-select" aria-label="Bairro da sede ou distrito">'
+    +'<option value=""'+(!raw?" selected":"")+'>Selecione o bairro ou distrito</option>'
+    +'<optgroup label="Bairros da sede">'+BAIRROS_SEDE.map(option).join("")+'</optgroup>'
+    +'<optgroup label="Distritos">'+DISTRITOS.map(option).join("")+'</optgroup>'
+    +(isLegacy?'<optgroup label="Valor atual do cadastro"><option value="'+esc(raw)+'" selected>'+esc(raw)+' (atual)</option></optgroup>':"")
+    +'</select>'
+    +'<span class="admin-locality-hint">Só os bairros da sede (Lei nº 488/2019) e os distritos oficiais de Croatá.'
+    +(isLegacy?' O valor atual deste cadastro foi mantido; escolha um da lista para trocar.':"")
+    +'</span>'
+    +'</label>';
+  return html;
+}
+function neighborhoodValue(){
+  var sel=document.getElementById("af-neighborhood-select");
+  if(!sel)return "";
+  return sel.value;
+}
 function fieldHtml(label,id,value,type){
   return '<label class="admin-field">'+label+'<input type="'+(type||"text")+'" id="af-'+id+'" value="'+esc(value||"")+'" /></label>';
 }
@@ -1545,7 +1700,7 @@ function showAdminForm(b){
     +fieldHtml("Nome da empresa *","name",b.name)
     +'<label class="admin-field">Categoria<select id="af-category">'+cats+"</select></label>"
     +fieldHtml("Endereço","address",b.address)
-    +fieldHtml("Bairro / localidade","neighborhood",b.neighborhood)
+    +neighborhoodFieldHtml(b.neighborhood)
     +fieldHtml("Telefone / WhatsApp","phone",b.phone,"tel")
     +fieldHtml("Instagram","instagram",b.instagram)
     +fieldHtml("Horário de funcionamento","hours",b.hours)
@@ -1628,7 +1783,7 @@ function showAdminForm(b){
       else if(item.url){uploads=uploads.then(function(){galleryUrls.push(item.url);});}
     });
     uploads.then(function(){
-      var payload={name:v("name"),category:catSel.value,address:v("address"),neighborhood:v("neighborhood"),
+      var payload={name:v("name"),category:catSel.value,address:v("address"),neighborhood:neighborhoodValue(),
         phone:v("phone"),instagram:v("instagram"),hours:v("hours"),description:v("description"),
         promotions:v("promotions"),email:v("email"),website:v("website"),owner_name:v("ownerName"),
         driver_whatsapp:v("driverWhatsapp"),vehicle_type:document.getElementById("af-vehicleType").value,
