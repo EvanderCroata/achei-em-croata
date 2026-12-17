@@ -771,19 +771,36 @@ var CATEGORIAS = [
   {name:"Fotógrafos & Filmagem",icon:"camera",fg:"#DB2777",bg:"#FCE7F3",img:"",hint:"Fotografia e filmagem de eventos"}
 ];
 CATEGORIAS.sort(function(a,b){return a.name.localeCompare(b.name,'pt-BR');});
-/* Categorias criadas pelo admin ficam na tabela public.categorias e são mescladas
-   com as fixas do código (o banco prevalece por nome). Sem a tabela, ficam só as fixas. */
+/* Categorias do admin ficam na tabela public.categorias e são mescladas com as
+   fixas do código. TODAS podem ser editadas/renomeadas pelo Admin: quando uma
+   fixa é editada, a linha do banco guarda nome_original = nome fixo do código,
+   e é por esse nome original que ela SUBSTITUI a fixa na mescla (sem duplicar,
+   mesmo depois de renomear e recarregar). Categoria criada por ele tem
+   nome_original vazio. Sem a tabela, ficam só as fixas. */
 var CATEGORIAS_FIXAS=CATEGORIAS.slice();
-var CATEGORIAS_DB=[],CATEGORIAS_DB_OK=false;
+var CATEGORIAS_DB=[],CATEGORIAS_DB_OK=false,CATEGORIAS_RENAME_OK=false;
 function aplicarCategoriasDb(){
-  var byKey={};
-  CATEGORIAS_FIXAS.forEach(function(c){byKey[normalize(c.name)]={name:c.name,icon:c.icon,fg:c.fg,bg:c.bg,img:c.img||"",hint:c.hint||"",_db:false};});
-  CATEGORIAS_DB.forEach(function(r){
-    var key=normalize(r.nome||"");if(!key)return;
+  var byKey={},fixaByNorm={};
+  CATEGORIAS_FIXAS.forEach(function(c){
+    var key="fixa:"+normalize(c.name);
+    fixaByNorm[normalize(c.name)]=key;
+    byKey[key]={name:c.name,icon:c.icon,fg:c.fg,bg:c.bg,img:c.img||"",hint:c.hint||"",_db:false,_fixa:true,_original:c.name};
+  });
+  /* Linhas com nome_original por último: elas vencem qualquer linha antiga
+     com o mesmo nome da fixa. */
+  var rows=(CATEGORIAS_DB||[]).slice().sort(function(a,b){
+    return ((a.nome_original?1:0)-(b.nome_original?1:0));
+  });
+  rows.forEach(function(r){
+    var nome=(r.nome||"").trim();if(!nome)return;
+    var origNorm=normalize(r.nome_original||"");
+    var key=null,fixa=false,original="";
+    if(origNorm&&fixaByNorm[origNorm]){key=fixaByNorm[origNorm];fixa=true;original=byKey[key]._original;}
+    else key="db:"+normalize(nome); /* criada por ele: mesmo se reusar o nome antigo de uma fixa renomeada, é outra categoria */
     var prev=byKey[key]||{};
-    byKey[key]={name:r.nome,icon:(r.icone&&ICONS[r.icone])?r.icone:(prev.icon||"store"),
+    byKey[key]={name:nome,icon:(r.icone&&ICONS[r.icone])?r.icone:(prev.icon||"store"),
       fg:r.fg||prev.fg||"#0B7A5C",bg:r.bg||prev.bg||"#D1FAE5",img:prev.img||"",
-      hint:r.dica||"",_db:true,_id:r.id};
+      hint:(r.dica!=null?r.dica:(prev.hint||"")),_db:true,_id:r.id,_fixa:fixa,_original:original};
   });
   CATEGORIAS=Object.keys(byKey).map(function(k){return byKey[k];});
   CATEGORIAS.sort(function(a,b){return a.name.localeCompare(b.name,'pt-BR');});
@@ -1351,7 +1368,12 @@ function loadCategoriasDb(){
     if(res.error||!res.data)return false;
     CATEGORIAS_DB=res.data;CATEGORIAS_DB_OK=true;
     aplicarCategoriasDb();render();
-    return true;
+    /* Confere se a coluna nome_original já existe (SQL de renomear fixas).
+       Sem ela, editar fixa é bloqueado com aviso; o resto continua. */
+    return sb.from("categorias").select("nome_original").limit(1).then(function(r2){
+      CATEGORIAS_RENAME_OK=!r2.error;
+      return true;
+    }).catch(function(){CATEGORIAS_RENAME_OK=false;return true;});
   }).catch(function(){return false;}); /* tabela ainda não criada: ficam as categorias fixas */
 }
 var adminRoot=document.getElementById("admin-root");
@@ -1471,14 +1493,15 @@ var CAT_COLOR_CHOICES=[
   {fg:"#DC2626",bg:"#FEE2E2",label:"Vermelho"},{fg:"#0E7490",bg:"#CFFAFE",label:"Ciano"},
   {fg:"#4D7C0F",bg:"#ECFCCB",label:"Oliva"},{fg:"#A16207",bg:"#FEF9C3",label:"Amarelo"},
   {fg:"#475569",bg:"#E2E8F0",label:"Cinza"},{fg:"#9F1239",bg:"#FFE4E6",label:"Vinho"}];
-var adminCatEditing=null,adminCatIcon="store",adminCatColor=0;
+var adminCatEditing=null,adminCatIcon="store",adminCatColor=0,adminCatColorTouched=false,adminCatColorOriginal=null;
 function catEmpresaCount(name){
   return (ADMIN_EMPRESAS||EMPRESAS).filter(function(b){return b.category===name;}).length;
 }
 function showAdminCategoriasManage(editCat){
   adminCatEditing=editCat||null;
   adminCatIcon=editCat&&ICONS[editCat.icon]?editCat.icon:"store";
-  adminCatColor=0;
+  adminCatColor=0;adminCatColorTouched=false;
+  adminCatColorOriginal=editCat?{fg:editCat.fg,bg:editCat.bg}:null;
   if(editCat){CAT_COLOR_CHOICES.forEach(function(c,i){if(c.fg.toLowerCase()===(editCat.fg||"").toLowerCase())adminCatColor=i;});}
   var rows=CATEGORIAS.map(function(c){
     var url=(CATEGORIA_IMAGENS[c.name]||"").trim();
@@ -1489,11 +1512,12 @@ function showAdminCategoriasManage(editCat){
     var countLabel=count===0?"Em breve (nenhuma empresa)":count===1?"1 empresa":count+" empresas";
     return '<div class="admin-cat-row">'+thumb
       +'<div class="info"><span class="nm" style="font-weight:800">'+esc(c.name)
-      +(c._db?'<span class="cat-badge mine">criada por você</span>':'<span class="cat-badge">fixa do app</span>')+"</span>"
+      +(c._fixa?(c._db?'<span class="cat-badge mine">fixa do app · editada por você</span>':'<span class="cat-badge">fixa do app</span>')
+               :'<span class="cat-badge mine">criada por você</span>')+"</span>"
       +'<span class="ct" style="color:var(--dim);font-size:.82rem;display:block">'+esc(c.hint||"Sem dica")+" · "+countLabel+"</span></div>"
-      +(c._db
-        ?'<button type="button" class="admin-btn edit" data-admin="cat-edit" data-id="'+c._id+'">Editar</button>'
-         +'<button type="button" class="admin-btn danger" data-admin="cat-delete" data-id="'+c._id+'" data-name="'+esc(c.name)+'">Excluir</button>'
+      +'<button type="button" class="admin-btn edit" data-admin="cat-edit" data-name="'+esc(c.name)+'">Editar</button>'
+      +((c._db&&!c._fixa)
+        ?'<button type="button" class="admin-btn danger" data-admin="cat-delete" data-id="'+c._id+'" data-name="'+esc(c.name)+'">Excluir</button>'
         :"")
       +"</div>";
   }).join("");
@@ -1507,8 +1531,9 @@ function showAdminCategoriasManage(editCat){
   adminShell('<div class="admin-head"><h2>Categorias</h2><span class="spacer"></span>'
     +'<button type="button" class="admin-btn" data-admin="list">Voltar</button>'
     +'<button type="button" class="admin-btn" data-admin="close">Fechar</button></div>'
-    +'<p class="admin-sub">Crie categorias novas para o guia: elas aparecem na hora para os clientes, em ordem alfabética, como "Em breve" enquanto não tiverem empresas. As fixas do app não podem ser editadas nem excluídas aqui.</p>'
+    +'<p class="admin-sub">Crie categorias novas e edite qualquer categoria do guia — inclusive o nome das fixas do app. Ao renomear, as empresas e a foto da categoria acompanham o nome novo na hora para os clientes. Só dá para excluir categoria criada por você e sem empresas.</p>'
     +(CATEGORIAS_DB_OK?"":'<p class="admin-error">A tabela de categorias ainda não foi criada no Supabase. Rode o arquivo categorias.sql (pacote codigo-categorias.zip) no SQL Editor antes de salvar — sem ele, a categoria nova não grava.</p>')
+    +((CATEGORIAS_DB_OK&&!CATEGORIAS_RENAME_OK)?'<p class="admin-error">Falta um passo para editar as categorias fixas: rode o arquivo categorias-renomear.sql (pacote codigo-categorias-renomear.zip) no SQL Editor do Supabase. Depois disso, renomear qualquer categoria grava e vale para os clientes.</p>':"")
     +'<form id="admin-cat-form"><h3 style="margin:.4rem 0 0">'+(editCat?"Editar categoria":"Nova categoria")+"</h3>"
     +'<label class="admin-field">Nome da categoria *<input type="text" id="cf-name" value="'+esc(editCat?editCat.name:"")+'" placeholder="Ex.: Imobiliárias" /></label>'
     +'<label class="admin-field">Dica curta (aparece no cartão)<input type="text" id="cf-hint" value="'+esc(editCat?editCat.hint||"":"")+'" placeholder="Ex.: Casas e terrenos para vender e alugar" maxlength="80" /></label>'
@@ -1528,7 +1553,7 @@ function showAdminCategoriasManage(editCat){
     +"</div></form>"
     +'<h3 style="margin:1.4rem 0 .2rem">Todas as categorias ('+CATEGORIAS.length+")</h3>"+rows);
   function refreshPreview(){
-    var col=CAT_COLOR_CHOICES[adminCatColor];
+    var col=(!adminCatColorTouched&&adminCatColorOriginal)?adminCatColorOriginal:CAT_COLOR_CHOICES[adminCatColor];
     var art=document.getElementById("cf-preview-art");
     art.style.setProperty("--cat-fg",col.fg);art.style.setProperty("--cat-bg",col.bg);
     art.innerHTML=catMedal(adminCatIcon,true);
@@ -1546,7 +1571,7 @@ function showAdminCategoriasManage(editCat){
   });
   adminRoot.querySelectorAll("[data-cat-color]").forEach(function(btn){
     btn.addEventListener("click",function(){
-      adminCatColor=Number(btn.getAttribute("data-cat-color"));
+      adminCatColor=Number(btn.getAttribute("data-cat-color"));adminCatColorTouched=true;
       adminRoot.querySelectorAll("[data-cat-color]").forEach(function(b){var on=b===btn;b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on);});
       refreshPreview();
     });
@@ -1557,21 +1582,28 @@ function showAdminCategoriasManage(editCat){
     var err=document.getElementById("cf-error");
     var name=document.getElementById("cf-name").value.trim();
     var hint=document.getElementById("cf-hint").value.trim();
-    var col=CAT_COLOR_CHOICES[adminCatColor];
+    var col=(!adminCatColorTouched&&adminCatColorOriginal)?adminCatColorOriginal:CAT_COLOR_CHOICES[adminCatColor];
     var photoFile=document.getElementById("cf-photo-file").files[0]||null;
     function fail(msg){err.textContent=msg;err.style.display="";}
     if(!name){fail("Escreva o nome da categoria.");return;}
     var dup=null;
     CATEGORIAS.forEach(function(c){
-      if(normalize(c.name)===normalize(name)&&(!adminCatEditing||String(c._id)!==String(adminCatEditing._id)))dup=c;
+      if(normalize(c.name)===normalize(name)&&(!adminCatEditing||normalize(c.name)!==normalize(adminCatEditing.name)))dup=c;
     });
     if(dup){fail("Já existe a categoria \""+dup.name+"\". Escolha outro nome.");return;}
     var submitBtn=document.querySelector('#admin-cat-form button[type="submit"]');
     if(submitBtn){submitBtn.disabled=true;submitBtn.textContent="Salvando…";}
     err.style.display="none";
     var oldName=adminCatEditing?adminCatEditing.name:null;
+    if(adminCatEditing&&adminCatEditing._fixa&&!CATEGORIAS_RENAME_OK){
+      fail("Para editar categoria fixa do app, rode primeiro o categorias-renomear.sql (pacote codigo-categorias-renomear.zip) no SQL Editor do Supabase. O que você preencheu continua aqui.");
+      return;
+    }
     var payload={nome:name,dica:hint,icone:adminCatIcon,fg:col.fg,bg:col.bg};
-    var op=adminCatEditing
+    if(CATEGORIAS_RENAME_OK){
+      payload.nome_original=(adminCatEditing&&adminCatEditing._fixa)?(adminCatEditing._original||oldName):null;
+    }
+    var op=(adminCatEditing&&adminCatEditing._db&&adminCatEditing._id!=null)
       ?sb.from("categorias").update(payload).eq("id",adminCatEditing._id).select()
       :sb.from("categorias").insert(payload).select();
     op.then(function(res){
@@ -1615,7 +1647,7 @@ function showAdminCategoriasManage(editCat){
       toast("Categoria \""+name+"\" salva! Já está valendo para os clientes.");
     }).catch(function(e){
       if(submitBtn){submitBtn.disabled=false;submitBtn.textContent=adminCatEditing?"Salvar categoria":"Criar categoria";}
-      fail("Não salvou a categoria: "+(e&&e.message?e.message:"sem conexão")+". Confira se o categorias.sql já foi rodado no Supabase e tente de novo — o que você preencheu continua aqui.");
+      fail("Não salvou a categoria: "+(e&&e.message?e.message:"sem conexão")+". Confira se o categorias.sql e o categorias-renomear.sql já foram rodados no Supabase e tente de novo — o que você preencheu continua aqui.");
     });
   });
 }
@@ -1880,8 +1912,8 @@ adminRoot.addEventListener("click",function(e){
   else if(a==="cat-manage"){Promise.all([loadCategoriasDb(),loadCategoriaImagens(),loadEmpresas()]).then(function(){showAdminCategoriasManage(null);});}
   else if(a==="cat-new"){showAdminCategoriasManage(null);}
   else if(a==="cat-edit"){
-    var cid=el.getAttribute("data-id"),cfound=null;
-    CATEGORIAS.forEach(function(c){if(c._db&&String(c._id)===String(cid))cfound=c;});
+    var cname2=el.getAttribute("data-name"),cfound=null;
+    CATEGORIAS.forEach(function(c){if(c.name===cname2)cfound=c;});
     if(cfound){showAdminCategoriasManage(cfound);var ov=adminRoot.querySelector(".admin-overlay");if(ov)ov.scrollTop=0;}
   }
   else if(a==="cat-delete"){
