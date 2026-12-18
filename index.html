@@ -2621,5 +2621,96 @@ main#app .car-dots{padding:.18rem .5rem .42rem}
 @media(min-width:1024px){main#app .slide-media{height:14rem}}
 </style>
 
+
+<!-- Imagens sem esticar (18/12/2026): proporções naturais no topo e nos Destaques. -->
+<style id="imagens-sem-esticar">
+header.banner .bgimg{left:50%;right:auto;width:min(100%,72rem);height:100%;transform:translateX(-50%);object-fit:cover;object-position:center 42%}
+header.banner .brandlogo{width:min(220px,58vw);height:auto;max-height:none;object-fit:contain}
+main#app .home-sheet>.featured-band{width:100%;max-width:42rem;margin-left:auto;margin-right:auto}
+main#app .slide-media{height:auto;aspect-ratio:16/9;max-height:21rem}
+main#app .slide-btn img.photo-cover,main#app .slide-btn img.blur{object-fit:cover;object-position:center}
+main#app .slide-btn img.main,main#app .slide-btn img.logo-main{object-fit:contain;object-position:center}
+main#app .slide-art .ic{width:min(30%,6.5rem);height:auto;aspect-ratio:1/1}
+main#app .slide-logo-badge{width:min(7.5rem,34%);height:3.8rem}
+main#app .slide-logo-badge img{width:100%;height:100%;object-fit:contain;object-position:center}
+@media(max-width:639px){
+  header.banner .brandlogo{width:min(205px,58vw)}
+  main#app .slide-media{aspect-ratio:16/10}
+}
+@media(min-width:640px){
+  header.banner .brandlogo{width:min(240px,42vw)}
+  main#app .slide-media{height:auto;aspect-ratio:16/9;max-height:21rem}
+}
+@media(min-width:1024px){main#app .slide-media{height:auto;max-height:21rem}}
+</style>
+
+<!-- PC sem ficar grande (18/12/2026): no celular nada muda; em telas
+     grandes o app, o topo e os Destaques ficam contidos e centralizados. -->
+<style id="desktop-contido">
+@media(min-width:1024px){
+  header.banner,
+  main#app.wrap{
+    width:min(100%,56rem);
+    max-width:56rem;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  header.banner .bgimg{
+    left:0;
+    right:0;
+    width:100%;
+    height:100%;
+    transform:none;
+    object-fit:cover;
+    object-position:center 42%;
+  }
+  header.banner .banner-inner{
+    width:100%;
+    max-width:56rem;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  header.banner .brandlogo{
+    width:220px;
+    height:auto;
+    object-fit:contain;
+  }
+  header.banner .searchbox,
+  header.banner .guia-tabs{
+    width:100%;
+    max-width:38rem;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  main#app .home-sheet{
+    max-width:56rem;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  main#app .home-sheet>.featured-band{
+    width:100%;
+    max-width:36rem;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  main#app .slide-media{
+    height:auto;
+    aspect-ratio:16/9;
+    max-height:20.25rem;
+  }
+  main#app .slide-btn img.photo-cover,
+  main#app .slide-btn img.blur{
+    object-fit:cover;
+    object-position:center;
+  }
+  main#app .slide-btn img.main,
+  main#app .slide-btn img.logo-main,
+  main#app .slide-logo-badge img{
+    object-fit:contain;
+    object-position:center;
+  }
+}
+</style>
+
 </body>
 </html>
