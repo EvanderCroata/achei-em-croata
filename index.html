@@ -1054,7 +1054,18 @@ function fallbackCopy(text){var area=document.createElement("textarea");area.val
 var app=document.getElementById("app"),detailRoot=document.getElementById("detail-root"),
     searchInput=document.getElementById("search"),searchClear=document.getElementById("search-clear");
 var current={screen:"home"},depth=0,sortMode="featured",carouselIndex=0,carouselTimer=null,scrollByDepth={};
-function featuredList(){return EMPRESAS.filter(function(b){return b.featured;});}
+function featuredList(){
+  var escolhidas=["jhcell","primesorvetes"],selecionadas=[],vistos={};
+  function chave(b){return normalize(b&&b.name||"").replace(/[^a-z0-9]/g,"");}
+  escolhidas.forEach(function(nome){
+    var achada=EMPRESAS.filter(function(b){return chave(b)===nome;})[0];
+    if(achada&&!vistos[chave(achada)]){selecionadas.push(achada);vistos[chave(achada)]=true;}
+  });
+  EMPRESAS.forEach(function(b){
+    if(b.featured&&!vistos[chave(b)]){selecionadas.push(b);vistos[chave(b)]=true;}
+  });
+  return selecionadas;
+}
 function promoItems(b){return String((b&&b.promotions)||"").split(/\r?\n/).map(function(x){return x.replace(/^\s*[-\u2022*]\s+/,"").trim();}).filter(Boolean);}
 function promoList(){return EMPRESAS.filter(function(b){return promoItems(b).length;});}
 function sorted(list){var arr=list.slice();arr.sort(function(a,b){
@@ -1107,9 +1118,13 @@ function slideHtml(b){
   var m=meta(b.category);
   var place=[b.neighborhood,b.address].filter(function(x){return(x||"").trim();}).join(" · ");
   var media,btnCls="slide-btn";
-  if((b.logoUrl||"").trim()){btnCls+=" has-logo";media='<img class="logo-main" src="'+esc(b.logoUrl.trim())+'" alt="Logomarca de '+esc(b.name)+'" draggable="false" />';}
-  else if((b.photoUrl||"").trim()){media='<img class="photo-cover" src="'+esc(b.photoUrl.trim())+'" alt="Foto de '+esc(b.name)+'" draggable="false" />';}
-  else{media='<span class="slide-art" style="background:var(--surface-alt);color:var(--dim)" aria-label="Sem imagem">'+icon("camera",96)+"</span>";}
+  var fachada=((b.photoUrl||"").trim()||((b.photos||[]).filter(function(x){return String(x||"").trim();})[0]||"").trim());
+  var logomarca=(b.logoUrl||"").trim();
+  if(fachada&&logomarca){btnCls+=" has-facade-logo";media='<img class="photo-cover" src="'+esc(fachada)+'" alt="Foto da fachada de '+esc(b.name)+'" draggable="false" />'
+    +'<span class="slide-logo-badge"><img src="'+esc(logomarca)+'" alt="Logomarca de '+esc(b.name)+'" draggable="false" /></span>';}
+  else if(fachada){media='<img class="photo-cover" src="'+esc(fachada)+'" alt="Foto da fachada de '+esc(b.name)+'" draggable="false" />';}
+  else if(logomarca){btnCls+=" has-logo";media='<img class="logo-main" src="'+esc(logomarca)+'" alt="Logomarca de '+esc(b.name)+'" draggable="false" />';}
+  else{media='<span class="slide-art slide-art-categoria" style="background:linear-gradient(135deg,'+m.fg+' 0%,'+m.fg+' 58%,#ff7a00 135%);color:#fff" aria-hidden="true">'+icon(m.icon,72)+"</span>";}
   var promos=promoItems(b),promo="";
   if(promos.length){
     promo='<span class="slide-promo" data-promo-count="'+promos.length+'" aria-label="'+(promos.length===1?"Promoção: ":"Promoções ("+promos.length+"): ")+esc(promos.join("; "))+'">'
@@ -1133,7 +1148,7 @@ function renderHome(){
   var featuredHtml="",promoHtml="";
   if(featured.length){
     featuredHtml+='<section class="featured-band" aria-label="Empresas em destaque">'
-      +'<div class="featured-head"><span class="star-badge">'+icon("star",17,true)+"</span><h2>Em destaque</h2>"
+      +'<div class="featured-head"><span class="star-badge">'+icon("star",17,true)+"</span><h2>Destaques de Croatá</h2>"
       +'<button type="button" class="ver-destaques" data-action="open-featured" aria-label="Ver destaques, '+featured.length+' empresas">'
       +icon("star",14,true)+"Ver destaques"+icon("chevron-right",16)+"</button></div>"
       +'<div class="carousel" role="region" aria-roledescription="carrossel" aria-label="Empresas em destaque">'
@@ -2571,11 +2586,39 @@ html[data-theme="dark"] .cl-search input::placeholder{color:#aebfe2}
 })();
 </script>
 
-<!-- Tela inicial limpa (18/12/2026): sem banner grande e sem carrossel na home.
-     Ficam topo do guia, busca, abinha Classificados e categorias/empresas logo abaixo.
-     A aba Classificados continua existindo normalmente. -->
-<style id="home-limpa-estilo">
-main#app .home-sheet>.featured-band{display:none!important}
+<!-- Topo compacto + Destaques de Croatá (18/12/2026):
+     área do Achei Em Croatá menor e carrossel de empresas logo abaixo,
+     em proporção coerente com o app. Classificados fica só na abinha. -->
+<style id="topo-compacto-destaques-estilo">
+header.banner .banner-inner{padding-bottom:1.15rem}
+header.banner .brandrow{padding-top:.55rem}
+header.banner .brandlogo{width:min(235px,64vw);max-height:6.2rem;object-fit:contain}
+header.banner .searchbox{margin-top:.65rem}
+header.banner .searchbox input{padding:.72rem 2.75rem .72rem 3rem}
+header.banner .guia-tabs{margin-top:.6rem;padding:.28rem}
+header.banner .guia-tab{padding:.58rem .65rem;font-size:.94rem}
+main#app .home-sheet{margin-top:-.8rem;padding-top:.85rem}
+main#app .home-sheet>.featured-band{display:block;margin-top:0;border-radius:22px}
+main#app .featured-head{padding:.7rem .85rem 0}
+main#app .featured-head h2{font-size:1.18rem}
+main#app .star-badge{width:1.75rem;height:1.75rem}
+main#app .ver-destaques{padding:.38rem .68rem;font-size:.76rem}
+main#app .carousel{margin-top:.55rem}
+main#app .slide-media{height:min(43vw,11.25rem)}
+main#app .slide-caption{padding:.58rem .9rem .72rem}
+main#app .slide-caption .slide-name{font-size:1.32rem}
+main#app .slide-caption .slide-meta{margin-top:.22rem;font-size:.84rem}
+main#app .slide-logo-badge{position:absolute;left:.75rem;bottom:.75rem;display:flex;align-items:center;justify-content:center;width:min(8.5rem,38%);height:4.4rem;padding:.45rem;box-sizing:border-box;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 8px 22px rgba(0,0,0,.28)}
+main#app .slide-logo-badge img{width:100%;height:100%;object-fit:contain}
+main#app .slide-art-categoria{text-shadow:0 3px 14px rgba(0,0,0,.28)}
+main#app .car-dots{padding:.18rem .5rem .42rem}
+@media(min-width:640px){
+  header.banner .brandlogo{width:min(270px,46vw);max-height:7rem}
+  main#app .home-sheet{padding-top:1rem}
+  main#app .slide-media{height:13rem}
+  main#app .slide-caption .slide-name{font-size:1.55rem}
+}
+@media(min-width:1024px){main#app .slide-media{height:14rem}}
 </style>
 
 </body>
