@@ -2189,5 +2189,394 @@ html,body{overflow-x:hidden;max-width:100%}
 .cat-tile-count.soon{top:.25rem!important;left:.25rem!important;right:auto!important;font-size:.5rem!important;padding:.08rem .38rem!important;background:rgba(255,255,255,.88)!important}
 .cat-tile-icon{margin-top:.55rem}
 </style>
+
+<!-- ===== Classificados do ACHEI EM CROATÁ (18/12/2026) =====
+     Aba nova, sem alterar o guia existente. Anúncios reais aprovados pelo
+     Evander entram na lista CLASSIFICADOS no script abaixo. -->
+<style id="classificados-estilo">
+.banner-inner{padding-bottom:2.9rem}
+.guia-tabs{position:relative;z-index:3;display:flex;gap:.55rem;max-width:42rem;margin:1rem auto 0;padding:.35rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(1,17,68,.38);box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.guia-tab{flex:1;border:0;border-radius:999px;padding:.78rem .65rem;background:transparent;color:#fff;font:800 .98rem/1.15 "Archivo",system-ui,sans-serif;cursor:pointer}
+.guia-tab.active{background:#f97316;color:#fff;box-shadow:0 6px 16px rgba(249,115,22,.45)}
+.guia-tab:focus-visible,.cl-chip:focus-visible,.cl-cat:focus-visible,.cl-btn:focus-visible,.cl-search input:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+.cl-sheet{position:relative;z-index:2;margin:-1.5rem 0 2rem;padding:1.35rem 1rem 1.7rem;border-radius:28px;background:#fff;color:#0b1e3f;box-shadow:0 -10px 34px rgba(11,63,168,.20)}
+.cl-kicker{margin:0;color:#ea580c;font:900 .78rem/1.2 "Archivo",system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.cl-title{margin:.3rem 0 0;font-size:clamp(1.75rem,6vw,2.6rem);line-height:1.05;color:#082f7d}
+.cl-sub{margin:.65rem 0 0;color:#43597a;font-size:1rem;line-height:1.5}
+.cl-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem}
+.cl-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;padding:.9rem 1.25rem;font:900 1rem/1.15 "Archivo",system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(11,63,168,.18)}
+.cl-btn-anunciar{background:#f97316;color:#fff}
+.cl-btn-guia{background:#e8eefc;color:#082f7d}
+.cl-info{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.cl-info span{border-radius:999px;padding:.45rem .75rem;background:#eef4ff;color:#17418f;font-size:.84rem;font-weight:800}
+.cl-safety{margin-top:1.15rem;padding:1rem;border:2px solid #fdba74;border-radius:18px;background:#fff7ed;color:#7c2d12;line-height:1.5}
+.cl-safety strong{color:#9a3412}
+.cl-search{position:relative;margin-top:1.35rem}
+.cl-search label{display:block;margin-bottom:.45rem;font:900 1rem "Archivo",system-ui,sans-serif;color:#082f7d}
+.cl-search input{width:100%;border:2.5px solid #f97316;border-radius:999px;background:#fff;color:#0b1e3f;padding:1rem 3rem 1rem 1.15rem;font-size:1rem;font-weight:600;box-shadow:0 10px 24px rgba(11,63,168,.12)}
+.cl-search input::placeholder{color:#63769a}
+.cl-search-clear{position:absolute;right:.55rem;bottom:.42rem;width:2.35rem;height:2.35rem;border:0;border-radius:50%;background:#e8eefc;color:#082f7d;font-size:1.15rem;font-weight:900;cursor:pointer}
+.cl-section-title{margin:1.6rem 0 .75rem;font-size:1.28rem;color:#082f7d}
+.cl-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.cl-cat{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;min-height:7rem;padding:.9rem;border:2px solid #dbe7ff;border-radius:18px;background:#f8faff;color:#0b1e3f;text-align:left;cursor:pointer;font-family:"Archivo",system-ui,sans-serif}
+.cl-cat .cl-cat-ico{font-size:1.85rem;line-height:1}
+.cl-cat strong{font-size:1rem;line-height:1.2}
+.cl-cat small{color:#5b6f96;font:700 .78rem/1.3 system-ui,sans-serif}
+.cl-cat.active{border-color:#f97316;background:#fff7ed;box-shadow:0 8px 20px rgba(249,115,22,.18)}
+.cl-chips{display:flex;gap:.5rem;overflow-x:auto;padding:.15rem .1rem .55rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.cl-chip{flex:0 0 auto;border:2px solid #dbe7ff;border-radius:999px;padding:.65rem .95rem;background:#fff;color:#17418f;font:800 .9rem "Archivo",system-ui,sans-serif;cursor:pointer}
+.cl-chip.active{border-color:#0537a8;background:#0537a8;color:#fff}
+.cl-count{margin:.35rem 0 0;color:#5b6f96;font-weight:700}
+.cl-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem}
+.cl-card{overflow:hidden;border:1px solid #dbe7ff;border-radius:20px;background:#fff;box-shadow:0 10px 26px rgba(11,63,168,.12)}
+.cl-card-photo{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#e8eefc}
+.cl-card-body{padding:1rem}
+.cl-card-top{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.cl-badge{border-radius:999px;padding:.35rem .65rem;background:#e8eefc;color:#17418f;font-size:.76rem;font-weight:900}
+.cl-badge-destaque{background:#f97316;color:#fff}
+.cl-card h3{margin:.65rem 0 0;font-size:1.25rem;line-height:1.2;color:#082f7d}
+.cl-price{margin:.45rem 0 0;color:#ea580c;font:900 1.35rem "Archivo",system-ui,sans-serif}
+.cl-card p{color:#43597a;line-height:1.5}
+.cl-meta{font-size:.88rem;font-weight:700}
+.cl-whats{width:100%;margin-top:.8rem;background:#1faa55;color:#fff}
+.cl-empty{margin-top:1rem;padding:2.2rem 1.2rem;border:2px dashed #b9cdf5;border-radius:20px;background:#f8faff;text-align:center}
+.cl-empty .cl-empty-ico{font-size:2.6rem}
+.cl-empty h3{margin:.6rem 0 0;color:#082f7d;font-size:1.35rem}
+.cl-empty p{margin:.55rem auto 0;max-width:34rem;color:#43597a;line-height:1.55}
+.cl-steps{display:grid;gap:.65rem;margin-top:1rem}
+.cl-step{display:flex;gap:.8rem;align-items:flex-start;padding:.9rem;border-radius:16px;background:#f8faff;color:#334b78;line-height:1.45}
+.cl-step b{display:grid;place-items:center;flex:0 0 2rem;width:2rem;height:2rem;border-radius:50%;background:#0537a8;color:#fff}
+.cl-rules{margin-top:1.25rem;padding:1rem;border-radius:18px;background:#eef4ff;color:#334b78;line-height:1.55}
+.cl-rules summary{cursor:pointer;color:#082f7d;font:900 1rem "Archivo",system-ui,sans-serif}
+.cl-rules ul{margin:.75rem 0 0;padding-left:1.25rem}
+.cl-footer{margin-top:1.6rem;text-align:center;color:#5b6f96;font-weight:700}
+html[data-theme="dark"] .cl-sheet{background:#071633;color:#f4f7ff;box-shadow:0 -10px 34px rgba(0,0,0,.45)}
+html[data-theme="dark"] .cl-title,html[data-theme="dark"] .cl-section-title,html[data-theme="dark"] .cl-search label,html[data-theme="dark"] .cl-card h3,html[data-theme="dark"] .cl-empty h3,html[data-theme="dark"] .cl-rules summary{color:#fff}
+html[data-theme="dark"] .cl-sub,html[data-theme="dark"] .cl-count,html[data-theme="dark"] .cl-footer{color:#c2d0ee}
+html[data-theme="dark"] .cl-info span,html[data-theme="dark"] .cl-rules{background:#0d214d;color:#dbeafe}
+html[data-theme="dark"] .cl-cat,html[data-theme="dark"] .cl-chip,html[data-theme="dark"] .cl-card,html[data-theme="dark"] .cl-step{background:#0d214d;border-color:#27467f;color:#f4f7ff}
+html[data-theme="dark"] .cl-cat small,html[data-theme="dark"] .cl-card p,html[data-theme="dark"] .cl-empty p{color:#c2d0ee}
+html[data-theme="dark"] .cl-cat.active{background:#3a2412;border-color:#f97316}
+html[data-theme="dark"] .cl-chip.active{background:#f97316;border-color:#f97316;color:#fff}
+html[data-theme="dark"] .cl-empty{background:#0a1d42;border-color:#31569c}
+html[data-theme="dark"] .cl-search input{background:#0d214d;color:#f4f7ff}
+html[data-theme="dark"] .cl-search input::placeholder{color:#aebfe2}
+@media(min-width:640px){.cl-sheet{padding:1.7rem 1.5rem 2rem}.cl-cats{grid-template-columns:repeat(4,minmax(0,1fr))}.cl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1024px){.cl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<script>
+(function(){
+  "use strict";
+
+  /* Anúncios reais aprovados pelo Evander.
+     Para publicar um anúncio aprovado, acrescente um item nesta lista:
+     {
+       title:"Título do anúncio",
+       category:"Compra e Venda",
+       price:"R$ 500,00",
+       description:"Descrição curta e verdadeira.",
+       neighborhood:"Centro",
+       sellerName:"Nome de quem anuncia",
+       whatsapp:"(88) 90000-0000",
+       photoUrl:"https://endereco-da-foto.jpg",
+       publishedAt:"2026-12-18",
+       expiresAt:"2027-01-02",
+       featured:false
+     }
+     Não coloque anúncio de exemplo nem dado inventado nesta lista. */
+  var CLASSIFICADOS = [];
+
+  var CATEGORIAS_CLASSIFICADOS = [
+    {name:"Compra e Venda",icon:"🛍️",hint:"Celular, móvel, bicicleta e mais"},
+    {name:"Veículos",icon:"🏍️",hint:"Carro, moto e peças"},
+    {name:"Imóveis e Aluguel",icon:"🏠",hint:"Casa, terreno e ponto comercial"},
+    {name:"Empregos",icon:"💼",hint:"Vagas e procura de trabalho"},
+    {name:"Serviços",icon:"🛠️",hint:"Quem faz serviço em Croatá"},
+    {name:"Achados e Perdidos",icon:"🔎",hint:"Documento, objeto ou animal"},
+    {name:"Doações",icon:"🎁",hint:"Doar sem cobrar"}
+  ];
+
+  var fichaAnuncio = [
+    "Olá! Quero anunciar nos Classificados do ACHEI EM CROATÁ.",
+    "",
+    "CLASSIFICADOS — ACHEI EM CROATÁ",
+    "",
+    "Categoria: (Compra e Venda / Veículos / Imóveis e Aluguel / Empregos / Serviços / Achados e Perdidos / Doações)",
+    "Título do anúncio:",
+    "Preço: R$ (ou “a combinar” / “doação”)",
+    "Descrição curta:",
+    "Bairro:",
+    "Nome de quem anuncia:",
+    "WhatsApp de quem anuncia:",
+    "Fotos: mando em seguida (até 3)"
+  ].join("\n");
+  var anunciarUrl = "https://wa.me/5588988788133?text=" + encodeURIComponent(fichaAnuncio);
+
+  var clQuery = "";
+  var clCategory = "";
+  var renderGuiaOriginal = render;
+
+  function clEsc(value){
+    return typeof esc === "function" ? esc(value) : String(value == null ? "" : value)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function clNormalize(value){
+    return typeof normalize === "function" ? normalize(value) :
+      String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  }
+  function clDate(value){
+    var parts = String(value || "").slice(0,10).split("-");
+    if(parts.length !== 3) return null;
+    var date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return isNaN(date.getTime()) ? null : date;
+  }
+  function clDateLabel(value){
+    var date = clDate(value);
+    if(!date) return "";
+    return date.toLocaleDateString("pt-BR");
+  }
+  function clActiveAds(){
+    var today = new Date();
+    today.setHours(0,0,0,0);
+    return CLASSIFICADOS.filter(function(ad){
+      if(!ad || !(ad.title || "").trim()) return false;
+      var expires = clDate(ad.expiresAt);
+      return !expires || expires >= today;
+    }).sort(function(a,b){
+      if(!!b.featured !== !!a.featured) return b.featured ? 1 : -1;
+      var bd = clDate(b.publishedAt), ad = clDate(a.publishedAt);
+      return (bd ? bd.getTime() : 0) - (ad ? ad.getTime() : 0);
+    });
+  }
+  function clFilteredAds(){
+    var needle = clNormalize(clQuery.trim());
+    return clActiveAds().filter(function(ad){
+      if(clCategory && ad.category !== clCategory) return false;
+      if(!needle) return true;
+      var hay = clNormalize([ad.title,ad.category,ad.price,ad.description,ad.neighborhood,ad.sellerName].join(" "));
+      return hay.indexOf(needle) > -1;
+    });
+  }
+  function clSellerWhatsApp(ad){
+    if(typeof whatsappNumber !== "function") return "";
+    var number = whatsappNumber(ad.whatsapp || "");
+    if(!number) return "";
+    return "https://wa.me/" + number + "?text=" + encodeURIComponent(
+      "Olá! Vi seu anúncio “" + (ad.title || "") + "” nos Classificados do ACHEI EM CROATÁ."
+    );
+  }
+  function clAdCard(ad){
+    var whats = clSellerWhatsApp(ad);
+    var photo = String(ad.photoUrl || "").trim();
+    var published = clDateLabel(ad.publishedAt);
+    var expires = clDateLabel(ad.expiresAt);
+    var html = '<article class="cl-card">';
+    if(/^https?:\/\//i.test(photo)){
+      html += '<img class="cl-card-photo" src="' + clEsc(photo) + '" alt="Foto do anúncio ' + clEsc(ad.title) + '" loading="lazy" />';
+    }
+    html += '<div class="cl-card-body"><div class="cl-card-top">'
+      + (ad.featured ? '<span class="cl-badge cl-badge-destaque">Destaque</span>' : '')
+      + '<span class="cl-badge">' + clEsc(ad.category || "Classificados") + '</span>'
+      + (ad.neighborhood ? '<span class="cl-badge">📍 ' + clEsc(ad.neighborhood) + '</span>' : '')
+      + '</div><h3>' + clEsc(ad.title) + '</h3>';
+    if((ad.price || "").trim()) html += '<p class="cl-price">' + clEsc(ad.price) + '</p>';
+    if((ad.description || "").trim()) html += '<p>' + clEsc(ad.description) + '</p>';
+    if((ad.sellerName || "").trim()) html += '<p class="cl-meta">Anunciante: ' + clEsc(ad.sellerName) + '</p>';
+    if(published || expires){
+      html += '<p class="cl-meta">'
+        + (published ? 'Publicado em ' + published : '')
+        + (published && expires ? ' • ' : '')
+        + (expires ? 'Vale até ' + expires : '')
+        + '</p>';
+    }
+    if(whats){
+      html += '<a class="cl-btn cl-whats" href="' + clEsc(whats) + '" target="_blank" rel="noreferrer">💬 Chamar no WhatsApp</a>';
+    }
+    return html + '</div></article>';
+  }
+  function clCategoryCards(ads){
+    return CATEGORIAS_CLASSIFICADOS.map(function(category){
+      var count = ads.filter(function(ad){ return ad.category === category.name; }).length;
+      var label = count === 0 ? "Em breve — anuncie pelo WhatsApp" :
+        count === 1 ? "1 anúncio" : count + " anúncios";
+      return '<button type="button" class="cl-cat' + (clCategory === category.name ? ' active' : '') + '" data-cl-category="' + clEsc(category.name) + '" aria-pressed="' + (clCategory === category.name ? 'true' : 'false') + '">'
+        + '<span class="cl-cat-ico" aria-hidden="true">' + category.icon + '</span>'
+        + '<strong>' + clEsc(category.name) + '</strong><small>' + label + '</small>'
+        + '<small>' + clEsc(category.hint) + '</small></button>';
+    }).join("");
+  }
+  function clChips(){
+    var names = [""].concat(CATEGORIAS_CLASSIFICADOS.map(function(c){ return c.name; }));
+    return names.map(function(name){
+      var label = name || "Todos";
+      return '<button type="button" class="cl-chip' + (clCategory === name ? ' active' : '') + '" data-cl-category="' + clEsc(name) + '" aria-pressed="' + (clCategory === name ? 'true' : 'false') + '">' + clEsc(label) + '</button>';
+    }).join("");
+  }
+  function renderClassificados(){
+    var ads = clActiveAds();
+    var filtered = clFilteredAds();
+    var countLabel = filtered.length === 1 ? "1 anúncio encontrado" : filtered.length + " anúncios encontrados";
+    if(clCategory) countLabel += " em " + clCategory;
+    if(clQuery.trim()) countLabel += " para “" + clQuery.trim() + "”";
+
+    var results;
+    if(filtered.length){
+      results = '<div class="cl-grid">' + filtered.map(clAdCard).join("") + '</div>';
+    } else if(ads.length === 0){
+      results = '<div class="cl-empty"><div class="cl-empty-ico" aria-hidden="true">📣</div>'
+        + '<h3>Ainda não há anúncios publicados</h3>'
+        + '<p>A aba acabou de abrir. Seja a primeira pessoa a anunciar em Croatá: mande a ficha e até 3 fotos pelo WhatsApp. O anúncio só entra aqui depois da conferência e aprovação.</p>'
+        + '<div class="cl-actions" style="justify-content:center"><a class="cl-btn cl-btn-anunciar" href="' + anunciarUrl + '" target="_blank" rel="noreferrer">Quero anunciar</a></div></div>';
+    } else {
+      results = '<div class="cl-empty"><div class="cl-empty-ico" aria-hidden="true">🔎</div>'
+        + '<h3>Nenhum anúncio encontrado</h3>'
+        + '<p>Nada bate com essa busca ou categoria. Confira a escrita ou limpe o filtro para ver todos os anúncios.</p>'
+        + '<div class="cl-actions" style="justify-content:center"><button type="button" class="cl-btn cl-btn-guia" data-cl-clear="1">Limpar busca e filtro</button></div></div>';
+    }
+
+    app.innerHTML = '<section class="cl-sheet" aria-label="Classificados de Croatá">'
+      + '<p class="cl-kicker">ACHEI EM CROATÁ</p>'
+      + '<h1 class="cl-title">Classificados de Croatá</h1>'
+      + '<p class="cl-sub">Compre, venda, alugue, encontre trabalho, ofereça serviço, ache o que perdeu ou doe — tudo em Croatá/CE, sem cadastro e sem login.</p>'
+      + '<div class="cl-actions"><a class="cl-btn cl-btn-anunciar" href="' + anunciarUrl + '" target="_blank" rel="noreferrer">📣 Quero anunciar</a>'
+      + '<button type="button" class="cl-btn cl-btn-guia" data-cl-home="1">Voltar ao guia</button></div>'
+      + '<div class="cl-info"><span>✅ Anunciar é gratuito</span><span>🗓️ Vale por 15 dias</span><span>👀 Publicação com aprovação</span><span>📷 Até 3 fotos</span></div>'
+      + '<div class="cl-safety" role="note"><strong>⚠️ Cuidado com golpes:</strong> o ACHEI EM CROATÁ só divulga o anúncio. Não pague adiantado para desconhecido, não passe código do WhatsApp ou do banco, desconfie de preço bom demais e, se puder, veja o produto pessoalmente em lugar movimentado antes de fechar negócio. A negociação é entre comprador e anunciante.</div>'
+      + '<div class="cl-search"><label for="cl-search-input">O que você procura?</label>'
+      + '<input id="cl-search-input" type="search" value="' + clEsc(clQuery) + '" placeholder="Ex.: moto, casa, geladeira, emprego…" autocomplete="off" />'
+      + (clQuery ? '<button type="button" class="cl-search-clear" data-cl-clear-search="1" aria-label="Limpar busca dos classificados">×</button>' : '')
+      + '</div>'
+      + '<h2 class="cl-section-title">Categorias</h2><div class="cl-cats">' + clCategoryCards(ads) + '</div>'
+      + '<h2 class="cl-section-title" id="cl-results-title">Anúncios</h2>'
+      + '<div class="cl-chips" aria-label="Filtrar anúncios por categoria">' + clChips() + '</div>'
+      + '<p class="cl-count" role="status">' + clEsc(countLabel) + '</p>'
+      + results
+      + '<h2 class="cl-section-title">Como anunciar</h2><div class="cl-steps">'
+      + '<div class="cl-step"><b>1</b><span>Toque em <strong>Quero anunciar</strong>. O WhatsApp abre com a ficha pronta.</span></div>'
+      + '<div class="cl-step"><b>2</b><span>Preencha categoria, título, preço, descrição, bairro, seu nome e WhatsApp. Mande até 3 fotos.</span></div>'
+      + '<div class="cl-step"><b>3</b><span>A gente confere e aprova. Se estiver tudo certo, o anúncio entra aqui por 15 dias.</span></div>'
+      + '</div>'
+      + '<details class="cl-rules"><summary>Regras dos Classificados</summary><ul>'
+      + '<li>Só anúncio real, com foto e informação verdadeira.</li>'
+      + '<li>Não entra produto roubado, arma, droga, remédio controlado ou item proibido por lei.</li>'
+      + '<li>Não entra golpe, empréstimo milagroso, pirâmide ou preço falso só para chamar atenção.</li>'
+      + '<li>Não entra ofensa, preconceito, conteúdo adulto ou foto de outra pessoa sem permissão.</li>'
+      + '<li>Vendeu, alugou ou achou? Avise pelo WhatsApp para tirar o anúncio.</li>'
+      + '<li>Achados e Perdidos e Doações são sempre gratuitos.</li>'
+      + '</ul></details>'
+      + '<div class="cl-actions" style="justify-content:center"><a class="cl-btn cl-btn-anunciar" href="' + anunciarUrl + '" target="_blank" rel="noreferrer">📣 Quero anunciar pelo WhatsApp</a></div>'
+      + '<p class="cl-footer">ACHEI EM CROATÁ • O comércio e os classificados de Croatá em um só lugar</p>'
+      + '</section>';
+  }
+
+  function syncGuiaTabs(){
+    var tabs = document.getElementById("guia-tabs");
+    if(!tabs) return;
+    var isClassificados = current && current.screen === "classificados";
+    tabs.querySelectorAll("[data-guia-tab]").forEach(function(button){
+      var active = button.getAttribute("data-guia-tab") === (isClassificados ? "classificados" : "guia");
+      button.classList.toggle("active", active);
+      if(active) button.setAttribute("aria-current","page");
+      else button.removeAttribute("aria-current");
+    });
+  }
+  function openClassificados(){
+    if(current && current.screen === "classificados"){
+      window.scrollTo(0,0);
+      return;
+    }
+    if(typeof syncSearch === "function") syncSearch("");
+    navigate({screen:"classificados"}, true);
+  }
+  function insertGuiaTabs(){
+    if(document.getElementById("guia-tabs")){ syncGuiaTabs(); return; }
+    var searchbox = document.querySelector("header.banner .searchbox");
+    if(!searchbox || !searchbox.parentNode) return;
+    var nav = document.createElement("nav");
+    nav.id = "guia-tabs";
+    nav.className = "guia-tabs";
+    nav.setAttribute("aria-label","Áreas do ACHEI EM CROATÁ");
+    nav.innerHTML = '<button type="button" class="guia-tab" data-guia-tab="guia">🏪 Guia comercial</button>'
+      + '<button type="button" class="guia-tab" data-guia-tab="classificados">📣 Classificados</button>';
+    searchbox.parentNode.insertBefore(nav, searchbox.nextSibling);
+    syncGuiaTabs();
+  }
+
+  render = function(){
+    if(current && current.screen === "classificados"){
+      if(typeof stopCarousel === "function") stopCarousel();
+      if(typeof renderDetail === "function") renderDetail();
+      renderClassificados();
+    } else {
+      renderGuiaOriginal();
+    }
+    insertGuiaTabs();
+    syncGuiaTabs();
+  };
+
+  document.addEventListener("click", function(event){
+    var tab = event.target.closest("[data-guia-tab]");
+    if(tab){
+      if(tab.getAttribute("data-guia-tab") === "classificados") openClassificados();
+      else if(typeof goHome === "function") goHome();
+      return;
+    }
+    var category = event.target.closest("[data-cl-category]");
+    if(category){
+      clCategory = category.getAttribute("data-cl-category") || "";
+      renderClassificados();
+      var title = document.getElementById("cl-results-title");
+      if(title) title.scrollIntoView({behavior:"smooth",block:"start"});
+      return;
+    }
+    if(event.target.closest("[data-cl-clear]")){
+      clQuery = "";
+      clCategory = "";
+      renderClassificados();
+      return;
+    }
+    if(event.target.closest("[data-cl-clear-search]")){
+      clQuery = "";
+      renderClassificados();
+      var input = document.getElementById("cl-search-input");
+      if(input) input.focus();
+      return;
+    }
+    if(event.target.closest("[data-cl-home]") && typeof goHome === "function"){
+      goHome();
+    }
+  });
+
+  document.addEventListener("input", function(event){
+    if(!event.target || event.target.id !== "cl-search-input") return;
+    clQuery = event.target.value;
+    var start = event.target.selectionStart;
+    renderClassificados();
+    var input = document.getElementById("cl-search-input");
+    if(input){
+      input.focus();
+      try{ input.setSelectionRange(start,start); }catch(e){}
+    }
+  });
+
+  insertGuiaTabs();
+  syncGuiaTabs();
+
+  if(window.location.hash === "#classificados" && current.screen === "home"){
+    current = {screen:"classificados"};
+    try{ history.replaceState({view:current,depth:0},""); }catch(e){}
+    render();
+  }
+})();
+</script>
+
+<!-- Tela inicial limpa (18/12/2026): sem banner grande e sem carrossel na home.
+     Ficam topo do guia, busca, abinha Classificados e categorias/empresas logo abaixo.
+     A aba Classificados continua existindo normalmente. -->
+<style id="home-limpa-estilo">
+main#app .home-sheet>.featured-band{display:none!important}
+</style>
+
 </body>
 </html>
