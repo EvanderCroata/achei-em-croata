@@ -2352,6 +2352,24 @@ html[data-theme="dark"] .cl-search input{background:#0d214d;color:#f4f7ff}
 html[data-theme="dark"] .cl-search input::placeholder{color:#aebfe2}
 @media(min-width:640px){.cl-sheet{padding:1.7rem 1.5rem 2rem}.cl-cats{grid-template-columns:repeat(4,minmax(0,1fr))}.cl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1024px){.cl-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Quero entrar no guia (19/12/2026) */
+.guia-tabs{flex-wrap:wrap}
+.guia-tab{flex:1 1 30%;white-space:nowrap}
+@media(max-width:480px){.guia-tab{font-size:.82rem!important;padding:.55rem .3rem!important}}
+.qe-form{display:grid;gap:1rem;margin-top:1.25rem}
+.qe-grid{display:grid;gap:1rem}
+@media(min-width:640px){.qe-grid{grid-template-columns:1fr 1fr}.qe-wide{grid-column:1/-1}}
+.qe-field label{display:block;margin-bottom:.4rem;font:900 .95rem "Archivo",system-ui,sans-serif;color:#082f7d}
+.qe-field input,.qe-field select,.qe-field textarea{width:100%;box-sizing:border-box;border:2px solid #dbe7ff;border-radius:14px;background:#fff;color:#0b1e3f;padding:.85rem .95rem;font-size:1rem;font-weight:600}
+.qe-field textarea{min-height:5.5rem;resize:vertical}
+.qe-field input:focus,.qe-field select:focus,.qe-field textarea:focus{outline:3px solid #fdba74;border-color:#f97316}
+.qe-required{color:#ea580c}
+.qe-error{display:none;margin-top:1rem;padding:.9rem 1rem;border:2px solid #fca5a5;border-radius:14px;background:#fef2f2;color:#991b1b;font-weight:800;line-height:1.45}
+.qe-error.show{display:block}
+.qe-send{width:100%;background:#1faa55;color:#fff;font-size:1.05rem;padding:1rem 1.25rem}
+html[data-theme="dark"] .qe-field label{color:#fff}
+html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select,html[data-theme="dark"] .qe-field textarea{background:#0d214d;border-color:#27467f;color:#f4f7ff}
 </style>
 <script>
 (function(){
@@ -2559,12 +2577,100 @@ html[data-theme="dark"] .cl-search input::placeholder{color:#aebfe2}
       + '</section>';
   }
 
+
+  function qeDateLabel(value){
+    var d=clDate(value); return d?d.toLocaleDateString("pt-BR"):(value||"");
+  }
+  function qePlusOneMonth(value){
+    var d=clDate(value); if(!d) return "";
+    var day=d.getDate();
+    d.setDate(1); d.setMonth(d.getMonth()+1);
+    var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+    d.setDate(Math.min(day,last));
+    function pad(n){return (n<10?"0":"")+n;}
+    return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  }
+  function qeField(id,label,inner,wide){
+    return '<div class="qe-field'+(wide?' qe-wide':'')+'"><label for="'+id+'">'+label+'</label>'+inner+'</div>';
+  }
+  function renderQueroEntrar(){
+    app.innerHTML = '<section class="cl-sheet" aria-label="Quero entrar no guia">'
+      + '<p class="cl-kicker">ACHEI EM CROATÁ</p>'
+      + '<h1 class="cl-title">Quero entrar no guia</h1>'
+      + '<p class="cl-sub">Preencha a ficha da sua empresa e toque em <strong>Enviar pelo WhatsApp</strong>. O WhatsApp abre com tudo preenchido; a gente confirma com você e cadastra a empresa no guia. Sem cadastro e sem login.</p>'
+      + '<div class="cl-info"><span>⭐ Essencial R$ 19,90/mês</span><span>🏆 Destaque R$ 29,90/mês</span><span>💠 Pix</span><span>✅ Sem fidelidade</span></div>'
+      + '<form class="qe-form" id="qe-form" novalidate><div class="qe-grid">'
+      + qeField('qe-cidade','Cidade','<input id="qe-cidade" type="text" value="Croatá" autocomplete="address-level2" />')
+      + qeField('qe-empresa','Nome da empresa <span class="qe-required">*</span>','<input id="qe-empresa" type="text" required autocomplete="organization" placeholder="Ex.: Loja Exemplo" />')
+      + qeField('qe-categoria','Categoria / ramo','<input id="qe-categoria" type="text" placeholder="Ex.: Beleza, Mercado, Oficina…" />')
+      + qeField('qe-responsavel','Responsável <span class="qe-required">*</span>','<input id="qe-responsavel" type="text" required autocomplete="name" placeholder="Seu nome" />')
+      + qeField('qe-whatsapp','WhatsApp da empresa <span class="qe-required">*</span>','<input id="qe-whatsapp" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(88) 90000-0000" />')
+      + qeField('qe-instagram','Instagram','<input id="qe-instagram" type="text" placeholder="@suaempresa" />')
+      + qeField('qe-endereco','Endereço e bairro','<input id="qe-endereco" type="text" autocomplete="street-address" placeholder="Rua, número, bairro" />',true)
+      + qeField('qe-horario','Horário de funcionamento','<input id="qe-horario" type="text" placeholder="Ex.: Seg a Sáb, 8h às 18h" />')
+      + qeField('qe-plano','Plano','<select id="qe-plano"><option>Essencial — R$ 19,90/mês</option><option>Destaque — R$ 29,90/mês</option></select>')
+      + qeField('qe-descricao','Descrição curta','<textarea id="qe-descricao" placeholder="O que sua empresa oferece?"></textarea>',true)
+      + qeField('qe-inicio','Início do contrato','<input id="qe-inicio" type="date" />')
+      + qeField('qe-fim','Fim do contrato','<input id="qe-fim" type="date" />')
+      + '</div>'
+      + '<p class="cl-sub">Pagamento no Pix, sem fidelidade. A chave Pix a gente combina na confirmação pelo WhatsApp.</p>'
+      + '<div class="qe-error" id="qe-error" role="alert"></div>'
+      + '<button type="submit" class="cl-btn qe-send">💬 Enviar pelo WhatsApp</button>'
+      + '<button type="button" class="cl-btn cl-btn-guia" data-cl-home="1">Voltar ao guia</button>'
+      + '</form>'
+      + '<p class="cl-footer">ACHEI EM CROATÁ • Sua empresa vista por Croatá inteira</p>'
+      + '</section>';
+    var inicio=document.getElementById('qe-inicio'), fim=document.getElementById('qe-fim');
+    if(inicio&&fim){ inicio.addEventListener('change',function(){ if(inicio.value&&!fim.value) fim.value=qePlusOneMonth(inicio.value); }); }
+    var form=document.getElementById('qe-form');
+    if(form) form.addEventListener('submit',function(event){
+      event.preventDefault();
+      function v(id){var el=document.getElementById(id);return el?el.value.trim():"";}
+      var faltando=[];
+      if(!v('qe-empresa')) faltando.push('nome da empresa');
+      if(!v('qe-responsavel')) faltando.push('responsável');
+      if(!v('qe-whatsapp')) faltando.push('WhatsApp da empresa');
+      var erro=document.getElementById('qe-error');
+      if(faltando.length){
+        erro.textContent='Falta preencher: '+faltando.join(', ')+'. Complete esses campos para enviar.';
+        erro.classList.add('show');
+        erro.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+      erro.classList.remove('show');
+      var linhas=[
+        'Olá! Quero entrar no ACHEI EM CROATÁ.','',
+        'FICHA DE INSCRIÇÃO — GUIA ACHEI','',
+        'Cidade: '+(v('qe-cidade')||'Croatá'),
+        'Nome da empresa: '+v('qe-empresa'),
+        'Categoria/ramo: '+(v('qe-categoria')||'—'),
+        'Responsável: '+v('qe-responsavel'),
+        'WhatsApp da empresa: '+v('qe-whatsapp'),
+        'Instagram: '+(v('qe-instagram')||'—'),
+        'Endereço e bairro: '+(v('qe-endereco')||'—'),
+        'Horário de funcionamento: '+(v('qe-horario')||'—'),
+        'Descrição curta: '+(v('qe-descricao')||'—'),
+        'Plano: '+v('qe-plano')+' (Pix, sem fidelidade)',
+        'Início do contrato: '+(qeDateLabel(v('qe-inicio'))||'—'),
+        'Fim do contrato: '+(qeDateLabel(v('qe-fim'))||'—'),'',
+        'Autorizo a divulgação dos dados da minha empresa no guia.'
+      ];
+      window.open('https://wa.me/5588988788133?text='+encodeURIComponent(linhas.join('\n')),'_blank','noopener');
+    });
+  }
+  function openQueroEntrar(){
+    if(current && current.screen === "entrar"){ window.scrollTo(0,0); return; }
+    if(typeof syncSearch === "function") syncSearch("");
+    navigate({screen:"entrar"}, true);
+  }
+
   function syncGuiaTabs(){
     var tabs = document.getElementById("guia-tabs");
     if(!tabs) return;
-    var isClassificados = current && current.screen === "classificados";
+    var telaAtual = current && current.screen === "classificados" ? "classificados" :
+      current && current.screen === "entrar" ? "entrar" : "guia";
     tabs.querySelectorAll("[data-guia-tab]").forEach(function(button){
-      var active = button.getAttribute("data-guia-tab") === (isClassificados ? "classificados" : "guia");
+      var active = button.getAttribute("data-guia-tab") === telaAtual;
       button.classList.toggle("active", active);
       if(active) button.setAttribute("aria-current","page");
       else button.removeAttribute("aria-current");
@@ -2587,7 +2693,8 @@ html[data-theme="dark"] .cl-search input::placeholder{color:#aebfe2}
     nav.className = "guia-tabs";
     nav.setAttribute("aria-label","Áreas do ACHEI EM CROATÁ");
     nav.innerHTML = '<button type="button" class="guia-tab" data-guia-tab="guia">🏪 Guia comercial</button>'
-      + '<button type="button" class="guia-tab" data-guia-tab="classificados">📣 Classificados</button>';
+      + '<button type="button" class="guia-tab" data-guia-tab="classificados">📣 Classificados</button>'
+      + '<button type="button" class="guia-tab" data-guia-tab="entrar">⭐ Quero entrar no guia</button>';
     searchbox.parentNode.insertBefore(nav, searchbox.nextSibling);
     syncGuiaTabs();
   }
@@ -2597,6 +2704,10 @@ html[data-theme="dark"] .cl-search input::placeholder{color:#aebfe2}
       if(typeof stopCarousel === "function") stopCarousel();
       if(typeof renderDetail === "function") renderDetail();
       renderClassificados();
+    } else if(current && current.screen === "entrar"){
+      if(typeof stopCarousel === "function") stopCarousel();
+      if(typeof renderDetail === "function") renderDetail();
+      renderQueroEntrar();
     } else {
       renderGuiaOriginal();
     }
@@ -2605,9 +2716,12 @@ html[data-theme="dark"] .cl-search input::placeholder{color:#aebfe2}
   };
 
   document.addEventListener("click", function(event){
+    var tileEmpresa = event.target.closest("#tile-sua-empresa");
+    if(tileEmpresa){ event.preventDefault(); openQueroEntrar(); return; }
     var tab = event.target.closest("[data-guia-tab]");
     if(tab){
       if(tab.getAttribute("data-guia-tab") === "classificados") openClassificados();
+      else if(tab.getAttribute("data-guia-tab") === "entrar") openQueroEntrar();
       else if(typeof goHome === "function") goHome();
       return;
     }
@@ -2652,6 +2766,11 @@ html[data-theme="dark"] .cl-search input::placeholder{color:#aebfe2}
   insertGuiaTabs();
   syncGuiaTabs();
 
+  if(window.location.hash === "#entrar" && current.screen === "home"){
+    current = {screen:"entrar"};
+    try{ history.replaceState({view:current,depth:0},""); }catch(e){}
+    render();
+  }
   if(window.location.hash === "#classificados" && current.screen === "home"){
     current = {screen:"classificados"};
     try{ history.replaceState({view:current,depth:0},""); }catch(e){}
