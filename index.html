@@ -925,10 +925,10 @@ var SECRETARIAS_OFICIAIS=[{"name": "Secretaria de Agricultura de Croatá", "cate
 function aplicarSecretariasOficiais(list){
   list=list||[];
   function chave(n){return normalize(n||"").replace(/\bde croata\b/g,"").replace(/\bmunicipal\b/g,"").replace(/[^a-z0-9]/g,"");}
-  var existentes={};list.forEach(function(b){existentes[chave(b&&b.name)]=b;});
+  var existentes={},porSecretario={};list.forEach(function(b){existentes[chave(b&&b.name)]=b;if(b&&b.ownerName)porSecretario[chave(b.ownerName)]=b;});
   SECRETARIAS_OFICIAIS.forEach(function(s){
-    var atual=existentes[chave(s.name)];
-    if(!atual){list.push(Object.assign({},s));return;}
+    var atual=existentes[chave(s.name)]||porSecretario[chave(s.ownerName)];
+    if(!atual){var nova=Object.assign({},s);nova._id="sec-"+chave(s.name);list.push(nova);return;}
     /* Secretaria ja cadastrada no Admin: completa foto e dados oficiais que faltam, sem duplicar. */
     if(!atual.secretariaFoto)atual.secretariaFoto=s.secretariaFoto; if(atual.photoUrl===s.secretariaFoto)atual.photoUrl="";
     if(!atual.ownerName)atual.ownerName=s.ownerName;
@@ -1087,14 +1087,25 @@ function websiteUrl(b){var v=(b.website||"").trim();if(!v)return null;return /^h
 function mapsUrl(b){if(!(b.address||"").trim()&&!(b.neighborhood||"").trim())return null;var parts=[b.name,b.address,b.neighborhood].map(function(p){return(p||"").trim();}).filter(Boolean);if(normalize(parts.join(", ")).indexOf("croata")===-1)parts.push("Croatá/CE");return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(parts.join(", "));}
 function initials(name){var stop={de:1,da:1,do:1,das:1,dos:1,e:1};var words=normalize(name).replace(/[^a-z\s]/g," ").split(/\s+/).filter(function(w){return w&&!stop[w];});return words.slice(0,2).map(function(w){return w.charAt(0).toUpperCase();}).join("")||"A";}
 function businessImage(b){return null;}
+function fotoSecretarioOficial(b){
+  if(!b||typeof SECRETARIAS_OFICIAIS==="undefined")return "";
+  function chave(n){return normalize(n||"").replace(/\bde croata\b/g,"").replace(/\bmunicipal\b/g,"").replace(/[^a-z0-9]/g,"");}
+  for(var i=0;i<SECRETARIAS_OFICIAIS.length;i++){var s=SECRETARIAS_OFICIAIS[i];
+    if(chave(b.name)===chave(s.name)||(b.ownerName&&chave(b.ownerName)===chave(s.ownerName)))return s.secretariaFoto||"";}
+  return "";
+}
 function photoFrame(b,tall){
   var m=meta(b.category),inner,cls="photo-frame"+(tall?" tall":"");
   if(isStudioEllyda(b)){inner='<img class="photo-cover studio-art" src="'+STUDIO_ELLYDA_ARTE+'" alt="Arte do Stúdio Ellyda Lima, clínica de estética" loading="lazy" />';}
-  else if((b.secretariaFoto||"").trim()){
+  else if((b.secretariaFoto||"").trim()||fotoSecretarioOficial(b)){b=Object.assign({},b,{secretariaFoto:(b.secretariaFoto||"").trim()||fotoSecretarioOficial(b)});
     var fachada=(b.photoUrl||"").trim()&&b.photoUrl.trim()!==b.secretariaFoto.trim()?b.photoUrl.trim():"";
-    var ladoFachada=fachada?'<div class="half"><img src="'+esc(fachada)+'" alt="Fachada de '+esc(b.name)+'" loading="lazy" /><span class="rotulo">Fachada</span></div>'
-      :'<div class="half fachada-vazia">'+icon("building",40)+'<strong>'+esc(b.name)+'</strong><span class="rotulo">Fachada</span></div>';
-    inner='<div class="photo-split">'+ladoFachada+'<div class="half secretario"><img src="'+esc(b.secretariaFoto.trim())+'" alt="Foto de '+esc(b.ownerName||"secretário(a)")+'" loading="lazy" /><span class="rotulo">Secretário(a)</span></div></div>';
+    if(fachada){
+      inner='<div class="photo-split"><div class="half"><img src="'+esc(fachada)+'" alt="Fachada de '+esc(b.name)+'" loading="lazy" /><span class="rotulo">Fachada</span></div>'
+        +'<div class="half secretario"><img src="'+esc(b.secretariaFoto.trim())+'" alt="Foto de '+esc(b.ownerName||"secretário(a)")+'" loading="lazy" /><span class="rotulo">Secretário(a)</span></div></div>';
+    }else{
+      /* Sem foto da fachada: so a foto do secretario(a), inteira. */
+      inner='<img class="photo-cover" style="object-position:top center" src="'+esc(b.secretariaFoto.trim())+'" alt="Foto de '+esc(b.ownerName||"secretário(a)")+'" loading="lazy" />';
+    }
   }
   else if((b.logoUrl||"").trim()){cls+=" has-logo";inner='<img class="logo-main" src="'+esc(b.logoUrl.trim())+'" alt="Logomarca de '+esc(b.name)+'" loading="lazy" />';}
   else if((b.photoUrl||"").trim()){inner='<img class="photo-cover" src="'+esc(b.photoUrl.trim())+'" alt="Foto de '+esc(b.name)+'" loading="lazy" />';}
