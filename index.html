@@ -911,7 +911,18 @@ function studioServicesHtml(b){
     +'<a href="https://studio-ellyda-lima.netlify.app/" target="_blank" rel="noreferrer">📅 Agendar no app</a></div>'
     +'<div class="studio-services-grid">'+cards+'</div></section>';
 }
-aplicarStudioEllyda(EMPRESAS);
+/* Secretarias municipais com foto oficial do secretário(a), do site da Prefeitura
+   (croata.ce.gov.br/secretarias.php, conferido em 21/12/2026). Entram em
+   Serviços Públicos se ainda não estiverem cadastradas no Admin/Supabase. */
+var SECRETARIAS_OFICIAIS=[{"name": "Secretaria de Agricultura de Croatá", "category": "Serviços Públicos", "description": "Secretário(a): Everton Francisco Alves de Oliveira. Secretaria municipal responsável por agricultura em Croatá/CE. Dados e foto do site oficial da Prefeitura.", "address": "Rua Manoel Braga, nº 573, Croatá/CE, CEP 62390-000", "neighborhood": "Centro", "phone": "(88) 3659-1164", "instagram": "", "hours": "Segunda a sexta, das 8h às 12h e das 14h às 17h", "promotions": "", "email": "", "website": "https://croata.ce.gov.br/secretarias.php", "ownerName": "Everton Francisco Alves de Oliveira", "driverWhatsapp": "", "vehicleType": "", "logoUrl": "", "photoUrl": "https://croata.ce.gov.br/media/arquivos-prefeitura/images/agentes/a597b83dc2daab4c0fb684eb3113e304.jpg", "photos": [], "featured": false, "active": true, "_secretariaOficial": true}, {"name": "Secretaria de Assistência e Desenvolvimento Social de Croatá", "category": "Serviços Públicos", "description": "Secretário(a): Ana Carolina de Araújo Bernado. Secretaria municipal responsável por assistência e desenvolvimento social em Croatá/CE. Dados e foto do site oficial da Prefeitura.", "address": "Rua Torquato Bras, s/n, Croatá/CE, CEP 62390-000", "neighborhood": "Centro", "phone": "", "instagram": "", "hours": "Segunda a sexta, das 8h às 12h e das 14h às 18h", "promotions": "", "email": "assistencia@croata.ce.gov.br", "website": "https://croata.ce.gov.br/secretarias.php", "ownerName": "Ana Carolina de Araújo Bernado", "driverWhatsapp": "", "vehicleType": "", "logoUrl": "", "photoUrl": "https://croata.ce.gov.br/media/arquivos-prefeitura/images/agentes/2ded494137be171c30d9f90674a1817a.png", "photos": [], "featured": false, "active": true, "_secretariaOficial": true}, {"name": "Secretaria de Controle Interno de Croatá", "category": "Serviços Públicos", "description": "Secretário(a): Fabio Ribeiro da Silva. Secretaria municipal responsável por controle interno em Croatá/CE. Dados e foto do site oficial da Prefeitura.", "address": "Rua Manoel Braga, nº 573, Croatá/CE, CEP 62390-000", "neighborhood": "Caroba", "phone": "(88) 3659-1164", "instagram": "", "hours": "Segunda a sexta, das 8h às 12h e das 14h às 17h", "promotions": "", "email": "ci@croata.ce.gov.br", "website": "https://croata.ce.gov.br/secretarias.php", "ownerName": "Fabio Ribeiro da Silva", "driverWhatsapp": "", "vehicleType": "", "logoUrl": "", "photoUrl": "https://croata.ce.gov.br/media/arquivos-prefeitura/images/agentes/8ee2b6f57e38e82c2a06734c7bec57b8.png", "photos": [], "featured": false, "active": true, "_secretariaOficial": true}, {"name": "Secretaria de Planejamento, Administração e Finanças de Croatá", "category": "Serviços Públicos", "description": "Secretário(a): Mario David Martins Costa Filho. Secretaria municipal responsável por planejamento, administração e finanças em Croatá/CE. Dados e foto do site oficial da Prefeitura.", "address": "Rua Manoel Braga, nº 573, Croatá/CE, CEP 62390-000", "neighborhood": "Caroba", "phone": "(88) 3659-1164", "instagram": "", "hours": "Segunda a sexta, das 8h às 12h e das 14h às 17h", "promotions": "", "email": "admfinancas@croata.ce.gov.br", "website": "https://croata.ce.gov.br/secretarias.php", "ownerName": "Mario David Martins Costa Filho", "driverWhatsapp": "", "vehicleType": "", "logoUrl": "", "photoUrl": "https://croata.ce.gov.br/media/arquivos-prefeitura/images/agentes/0b3766758e25e4d549b6d5b1a855f4f2.jpg", "photos": [], "featured": false, "active": true, "_secretariaOficial": true}, {"name": "Secretaria de Esportes de Croatá", "category": "Serviços Públicos", "description": "Secretário(a): Daniel Carvalho da Silva. Secretaria municipal responsável por esporte em Croatá/CE. Dados e foto do site oficial da Prefeitura.", "address": "Rua Manoel Braga, nº 573, Croatá/CE, CEP 62390-000", "neighborhood": "Caroba", "phone": "(88) 3659-1164", "instagram": "", "hours": "Segunda a sexta, das 8h às 12h e das 14h às 17h", "promotions": "", "email": "", "website": "https://croata.ce.gov.br/secretarias.php", "ownerName": "Daniel Carvalho da Silva", "driverWhatsapp": "", "vehicleType": "", "logoUrl": "", "photoUrl": "https://croata.ce.gov.br/media/arquivos-prefeitura/images/agentes/d46b56d6d71e02e250ede4de8f457eff.png", "photos": [], "featured": false, "active": true, "_secretariaOficial": true}, {"name": "Secretaria Municipal de Cultura de Croatá", "category": "Serviços Públicos", "description": "Secretário(a): Antonio Gessile Florindo Silva. Secretaria municipal responsável por cultura em Croatá/CE. Dados e foto do site oficial da Prefeitura.", "address": "Rua Manoel Braga, nº 573, Croatá/CE, CEP 62390-000", "neighborhood": "Caroba", "phone": "(88) 3659-1164", "instagram": "", "hours": "Segunda a sexta, das 8h às 12h e das 14h às 17h", "promotions": "", "email": "", "website": "https://croata.ce.gov.br/secretarias.php", "ownerName": "Antonio Gessile Florindo Silva", "driverWhatsapp": "", "vehicleType": "", "logoUrl": "", "photoUrl": "https://croata.ce.gov.br/media/arquivos-prefeitura/images/agentes/df5869fa4790db2bf8e3f43553c3bf60.jpg", "photos": [], "featured": false, "active": true, "_secretariaOficial": true}, {"name": "Secretaria de Educação de Croatá", "category": "Serviços Públicos", "description": "Secretário(a): Edinalva Campos Santos. Secretaria municipal responsável por educação em Croatá/CE. Dados e foto do site oficial da Prefeitura.", "address": "Rua Torquato Braz, nº 243, Croatá/CE, CEP 62390-000", "neighborhood": "Centro", "phone": "(88) 3659-1164", "instagram": "", "hours": "Segunda a sexta, das 8h às 12h e das 14h às 18h", "promotions": "", "email": "educa@croata.ce.gov.br", "website": "https://croata.ce.gov.br/secretarias.php", "ownerName": "Edinalva Campos Santos", "driverWhatsapp": "", "vehicleType": "", "logoUrl": "", "photoUrl": "https://croata.ce.gov.br/media/arquivos-prefeitura/images/agentes/cd8c2459b987fe6334c3b136013adc90.png", "photos": [], "featured": false, "active": true, "_secretariaOficial": true}, {"name": "Secretaria de Infraestrutura de Croatá", "category": "Serviços Públicos", "description": "Secretário(a): Marcelo do Nascimento Pereira. Secretaria municipal responsável por infraestrutura em Croatá/CE. Dados e foto do site oficial da Prefeitura.", "address": "Rua Ambrósio Mateus, nº 553, Croatá/CE, CEP 62390-000", "neighborhood": "Caroba", "phone": "(88) 3659-1164", "instagram": "", "hours": "Segunda a sexta, das 8h às 12h e das 14h às 18h", "promotions": "", "email": "infra@croata.ce.gov.br", "website": "https://croata.ce.gov.br/secretarias.php", "ownerName": "Marcelo do Nascimento Pereira", "driverWhatsapp": "", "vehicleType": "", "logoUrl": "", "photoUrl": "https://croata.ce.gov.br/media/arquivos-prefeitura/images/agentes/9ff85374fdb996d5bb90c6f102f7535c.jpg", "photos": [], "featured": false, "active": true, "_secretariaOficial": true}, {"name": "Secretaria de Meio Ambiente de Croatá", "category": "Serviços Públicos", "description": "Secretário(a): Jose Mario Alves Pereira. Secretaria municipal responsável por meio ambiente em Croatá/CE. Dados e foto do site oficial da Prefeitura.", "address": "Rua Manoel Braga, nº 573, Croatá/CE, CEP 62390-000", "neighborhood": "Caroba", "phone": "(88) 3659-1164", "instagram": "", "hours": "Segunda a sexta, das 8h às 12h e das 14h às 17h", "promotions": "", "email": "meioambiente@croata.ce.gov.br", "website": "https://croata.ce.gov.br/secretarias.php", "ownerName": "Jose Mario Alves Pereira", "driverWhatsapp": "", "vehicleType": "", "logoUrl": "", "photoUrl": "https://croata.ce.gov.br/media/arquivos-prefeitura/images/agentes/da19df82fac3360b1e15b0bd1effcdc0.png", "photos": [], "featured": false, "active": true, "_secretariaOficial": true}, {"name": "Secretaria de Segurança de Croatá", "category": "Serviços Públicos", "description": "Secretário(a): Francisco Hélio Borges. Secretaria municipal responsável por segurança em Croatá/CE. Dados e foto do site oficial da Prefeitura.", "address": "Rua Manoel Braga, nº 573, Croatá/CE, CEP 62390-000", "neighborhood": "Caroba", "phone": "(88) 3659-1164", "instagram": "", "hours": "Segunda a sexta, das 8h às 12h e das 14h às 17h", "promotions": "", "email": "", "website": "https://croata.ce.gov.br/secretarias.php", "ownerName": "Francisco Hélio Borges", "driverWhatsapp": "", "vehicleType": "", "logoUrl": "", "photoUrl": "https://croata.ce.gov.br/media/arquivos-prefeitura/images/agentes/428b09a295e191a1db046981211730a4.jpg", "photos": [], "featured": false, "active": true, "_secretariaOficial": true}, {"name": "Secretaria de Transportes de Croatá", "category": "Serviços Públicos", "description": "Secretário(a): Renato Francisco de Oliveira. Secretaria municipal responsável por transportes em Croatá/CE. Dados e foto do site oficial da Prefeitura.", "address": "Rua Manoel Braga, nº 573, Croatá/CE, CEP 62390-000", "neighborhood": "Caroba", "phone": "(88) 3659-1164", "instagram": "", "hours": "Segunda a sexta, das 8h às 12h e das 14h às 17h", "promotions": "", "email": "trasnporte@croata.ce.gov.br", "website": "https://croata.ce.gov.br/secretarias.php", "ownerName": "Renato Francisco de Oliveira", "driverWhatsapp": "", "vehicleType": "", "logoUrl": "", "photoUrl": "https://croata.ce.gov.br/media/arquivos-prefeitura/images/agentes/339f1c0a72a38e05de7cf55fd2042641.jpg", "photos": [], "featured": false, "active": true, "_secretariaOficial": true}, {"name": "Secretaria de Turismo e Desenvolvimento Econômico de Croatá", "category": "Serviços Públicos", "description": "Secretário(a): Francisco José Sales da Silva. Secretaria municipal responsável por turismo e desenvolvimento econômico em Croatá/CE. Dados e foto do site oficial da Prefeitura.", "address": "Rua Santo Expedito, nº 327, Croatá/CE, CEP 62390-000", "neighborhood": "Centro", "phone": "", "instagram": "", "hours": "Segunda a sexta, das 8h às 12h e das 14h às 17h", "promotions": "", "email": "tur.desec@croata.ce.gov.br", "website": "https://croata.ce.gov.br/secretarias.php", "ownerName": "Francisco José Sales da Silva", "driverWhatsapp": "", "vehicleType": "", "logoUrl": "", "photoUrl": "https://croata.ce.gov.br/media/arquivos-prefeitura/images/agentes/f69937c05d25620b8ab64f98942ac1a9.jpg", "photos": [], "featured": false, "active": true, "_secretariaOficial": true}, {"name": "Secretaria de Saúde de Croatá", "category": "Serviços Públicos", "description": "Secretário(a): Maksoane Nobre do Nascimento. Secretaria municipal responsável por saúde em Croatá/CE. Dados e foto do site oficial da Prefeitura.", "address": "Rua João Otaviano, s/n, Croatá/CE, CEP 62390-000", "neighborhood": "Caroba", "phone": "(88) 3659-1164", "instagram": "", "hours": "Segunda a sexta, das 8h às 12h e das 14h às 17h", "promotions": "", "email": "saude@croata.ce.gov.br", "website": "https://croata.ce.gov.br/secretarias.php", "ownerName": "Maksoane Nobre do Nascimento", "driverWhatsapp": "", "vehicleType": "", "logoUrl": "", "photoUrl": "https://croata.ce.gov.br/media/arquivos-prefeitura/images/agentes/f04b1b0d87ef6482dd352e6fd0b628f1.jpg", "photos": [], "featured": false, "active": true, "_secretariaOficial": true}];
+function aplicarSecretariasOficiais(list){
+  list=list||[];
+  function chave(n){return normalize(n||"").replace(/\bde croata\b/g,"").replace(/[^a-z0-9]/g,"");}
+  var existentes={};list.forEach(function(b){existentes[chave(b&&b.name)]=true;});
+  SECRETARIAS_OFICIAIS.forEach(function(s){if(!existentes[chave(s.name)])list.push(Object.assign({},s));});
+  return list;
+}
+aplicarSecretariasOficiais(aplicarStudioEllyda(EMPRESAS));
 
 /* Ícones 3D coloridos das 37 categorias fixas (prévia aprovada pelo Evander
    em 17/12/2026): arquivo em icons/categorias/ + cor viva do quadradinho.
@@ -1530,7 +1541,7 @@ function loadEmpresas(){
     if(res.error||!res.data||!res.data.length)throw res.error||new Error("sem dados");
     var all=res.data.map(mapEmpresa);
     ADMIN_EMPRESAS=all;
-    EMPRESAS=aplicarStudioEllyda(all.filter(function(b){return b.active;}));
+    EMPRESAS=aplicarSecretariasOficiais(aplicarStudioEllyda(all.filter(function(b){return b.active;})));
     render();
     return true;
   }).catch(function(){return false;}); /* offline/erro: mantém a lista embutida */
@@ -2363,6 +2374,8 @@ html[data-theme="dark"] .cl-search input::placeholder{color:#aebfe2}
 .qe-field label{display:block;margin-bottom:.4rem;font:900 .95rem "Archivo",system-ui,sans-serif;color:#082f7d}
 .qe-field input,.qe-field select,.qe-field textarea{width:100%;box-sizing:border-box;border:2px solid #dbe7ff;border-radius:14px;background:#fff;color:#0b1e3f;padding:.85rem .95rem;font-size:1rem;font-weight:600}
 .qe-field textarea{min-height:5.5rem;resize:vertical}
+.qe-foto-preview{display:block;width:100%;height:150px;object-fit:cover;border-radius:14px;margin-top:.6rem;background:#dbe7ff}.qe-foto-preview.logo{object-fit:contain;background:#fff}.qe-foto-nota{font-size:.92rem;line-height:1.45;color:#334155;margin:.35rem 0 0}
+.cl-fotos-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.6rem}.cl-fotos-preview img{width:100%;height:110px;object-fit:cover;border-radius:14px;background:#dbe7ff}.qe-check{display:flex;gap:.6rem;align-items:flex-start;font-weight:600;line-height:1.45}.qe-check input{width:auto;margin-top:.25rem}
 .qe-field input:focus,.qe-field select:focus,.qe-field textarea:focus{outline:3px solid #fdba74;border-color:#f97316}
 .qe-required{color:#ea580c}
 .qe-error{display:none;margin-top:1rem;padding:.9rem 1rem;border:2px solid #fca5a5;border-radius:14px;background:#fef2f2;color:#991b1b;font-weight:800;line-height:1.45}
@@ -2505,7 +2518,7 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
   function clCategoryCards(ads){
     return CATEGORIAS_CLASSIFICADOS.map(function(category){
       var count = ads.filter(function(ad){ return ad.category === category.name; }).length;
-      var label = count === 0 ? "Em breve — anuncie pelo WhatsApp" :
+      var label = count === 0 ? "Em breve — anuncie aqui" :
         count === 1 ? "1 anúncio" : count + " anúncios";
       return '<button type="button" class="cl-cat' + (clCategory === category.name ? ' active' : '') + '" data-cl-category="' + clEsc(category.name) + '" aria-pressed="' + (clCategory === category.name ? 'true' : 'false') + '">'
         + '<span class="cl-cat-ico" aria-hidden="true">' + category.icon + '</span>'
@@ -2533,8 +2546,8 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
     } else if(ads.length === 0){
       results = '<div class="cl-empty"><div class="cl-empty-ico" aria-hidden="true">📣</div>'
         + '<h3>Ainda não há anúncios publicados</h3>'
-        + '<p>A aba acabou de abrir. Seja a primeira pessoa a anunciar em Croatá: mande a ficha e até 3 fotos pelo WhatsApp. O anúncio só entra aqui depois da conferência e aprovação.</p>'
-        + '<div class="cl-actions" style="justify-content:center"><a class="cl-btn cl-btn-anunciar" href="' + anunciarUrl + '" target="_blank" rel="noreferrer">Quero anunciar</a></div></div>';
+        + '<p>A aba acabou de abrir. Seja a primeira pessoa a anunciar em Croatá: preencha o formulário, escolha até 3 fotos do produto ou serviço e envie. O anúncio só entra aqui depois da conferência e aprovação.</p>'
+        + '<div class="cl-actions" style="justify-content:center"><button type="button" class="cl-btn cl-btn-anunciar" data-cl-anunciar="1">Quero anunciar</button></div></div>';
     } else {
       results = '<div class="cl-empty"><div class="cl-empty-ico" aria-hidden="true">🔎</div>'
         + '<h3>Nenhum anúncio encontrado</h3>'
@@ -2546,7 +2559,7 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
       + '<p class="cl-kicker">ACHEI EM CROATÁ</p>'
       + '<h1 class="cl-title">Classificados de Croatá</h1>'
       + '<p class="cl-sub">Compre, venda, alugue, encontre trabalho, ofereça serviço, ache o que perdeu ou doe — tudo em Croatá/CE, sem cadastro e sem login.</p>'
-      + '<div class="cl-actions"><a class="cl-btn cl-btn-anunciar" href="' + anunciarUrl + '" target="_blank" rel="noreferrer">📣 Quero anunciar</a>'
+      + '<div class="cl-actions"><button type="button" class="cl-btn cl-btn-anunciar" data-cl-anunciar="1">📣 Quero anunciar</button>'
       + '<button type="button" class="cl-btn cl-btn-guia" data-cl-home="1">Voltar ao guia</button></div>'
       + '<div class="cl-info"><span>✅ Anunciar é gratuito</span><span>🗓️ Vale por 15 dias</span><span>👀 Publicação com aprovação</span><span>📷 Até 3 fotos</span></div>'
       + '<div class="cl-safety" role="note"><strong>⚠️ Cuidado com golpes:</strong> o ACHEI EM CROATÁ só divulga o anúncio. Não pague adiantado para desconhecido, não passe código do WhatsApp ou do banco, desconfie de preço bom demais e, se puder, veja o produto pessoalmente em lugar movimentado antes de fechar negócio. A negociação é entre comprador e anunciante.</div>'
@@ -2560,9 +2573,9 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
       + '<p class="cl-count" role="status">' + clEsc(countLabel) + '</p>'
       + results
       + '<h2 class="cl-section-title">Como anunciar</h2><div class="cl-steps">'
-      + '<div class="cl-step"><b>1</b><span>Toque em <strong>Quero anunciar</strong>. O WhatsApp abre com a ficha pronta.</span></div>'
-      + '<div class="cl-step"><b>2</b><span>Preencha categoria, título, preço, descrição, bairro, seu nome e WhatsApp. Mande até 3 fotos.</span></div>'
-      + '<div class="cl-step"><b>3</b><span>A gente confere e aprova. Se estiver tudo certo, o anúncio entra aqui por 15 dias.</span></div>'
+      + '<div class="cl-step"><b>1</b><span>Toque em <strong>Quero anunciar</strong> e preencha o formulário aqui mesmo.</span></div>'
+      + '<div class="cl-step"><b>2</b><span>Escolha até 3 fotos do produto ou serviço no celular ou no PC e toque em <strong>Enviar para aprovação</strong>. O WhatsApp abre com a ficha pronta; anexe as fotos na conversa.</span></div>'
+      + '<div class="cl-step"><b>3</b><span>A gente confere e aprova. Se estiver tudo certo, o anúncio entra aqui grátis por 15 dias.</span></div>'
       + '</div>'
       + '<details class="cl-rules"><summary>Regras dos Classificados</summary><ul>'
       + '<li>Só anúncio real, com foto e informação verdadeira.</li>'
@@ -2572,11 +2585,100 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
       + '<li>Vendeu, alugou ou achou? Avise pelo WhatsApp para tirar o anúncio.</li>'
       + '<li>Achados e Perdidos e Doações são sempre gratuitos.</li>'
       + '</ul></details>'
-      + '<div class="cl-actions" style="justify-content:center"><a class="cl-btn cl-btn-anunciar" href="' + anunciarUrl + '" target="_blank" rel="noreferrer">📣 Quero anunciar pelo WhatsApp</a></div>'
+      + '<div class="cl-actions" style="justify-content:center"><button type="button" class="cl-btn cl-btn-anunciar" data-cl-anunciar="1">📣 Quero anunciar</button></div>'
       + '<p class="cl-footer">ACHEI EM CROATÁ • O comércio e os classificados de Croatá em um só lugar</p>'
       + '</section>';
   }
 
+
+  function clFormatarWhatsApp(valor){
+    var n=String(valor||'').replace(/\D/g,'');
+    if((n.length===12||n.length===13)&&n.indexOf('55')===0)n=n.slice(2);
+    if(n.length===11)return '('+n.slice(0,2)+') '+n.slice(2,7)+'-'+n.slice(7);
+    if(n.length===10)return '('+n.slice(0,2)+') '+n.slice(2,6)+'-'+n.slice(6);
+    return '';
+  }
+  function renderAnunciar(){
+    app.innerHTML = '<section class="cl-sheet" aria-label="Anunciar nos Classificados">'
+      + '<p class="cl-kicker">CLASSIFICADOS • ACHEI EM CROATÁ</p>'
+      + '<h1 class="cl-title">Quero anunciar</h1>'
+      + '<p class="cl-sub">Preencha o anúncio e escolha as fotos do produto ou serviço. Ao enviar, o WhatsApp abre com a ficha pronta para você anexar as fotos. <strong>O anúncio só aparece nos Classificados depois da conferência e aprovação.</strong> Sem cadastro e sem login.</p>'
+      + '<div class="cl-info"><span>✅ Grátis por 15 dias</span><span>👀 Só com aprovação</span><span>📷 Até 3 fotos</span><span>✔️ Só anúncio real</span></div>'
+      + '<form class="qe-form" id="cl-form" novalidate><div class="qe-grid">'
+      + qeField('cl-categoria','Categoria <span class="qe-required">*</span>','<select id="cl-categoria" required><option value="">Escolha a categoria</option>'
+        + CATEGORIAS_CLASSIFICADOS.map(function(c){return '<option value="'+clEsc(c.name)+'">'+clEsc(c.icon+' '+c.name)+'</option>';}).join('')
+        + '</select>')
+      + qeField('cl-titulo','Título do anúncio <span class="qe-required">*</span>','<input id="cl-titulo" type="text" required placeholder="Ex.: Moto Honda Fan 125 — 2018" />')
+      + qeField('cl-preco','Preço','<input id="cl-preco" type="text" placeholder="Ex.: R$ 8.500, a combinar ou doação" />')
+      + qeField('cl-bairro','Bairro <span class="qe-required">*</span>','<input id="cl-bairro" type="text" required placeholder="Ex.: Centro" />')
+      + qeField('cl-descricao','Descrição <span class="qe-required">*</span>','<textarea id="cl-descricao" required placeholder="Conte o estado do produto ou como é o serviço"></textarea>',true)
+      + qeField('cl-nome','Seu nome <span class="qe-required">*</span>','<input id="cl-nome" type="text" required autocomplete="name" placeholder="Nome de quem anuncia" />')
+      + qeField('cl-whatsapp','Seu WhatsApp <span class="qe-required">*</span>','<input id="cl-whatsapp" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(88) 90000-0000" />')
+      + qeField('cl-fotos','Fotos do produto ou serviço (até 3)','<input id="cl-fotos" type="file" accept="image/*,.heic,.heif" multiple /><div class="cl-fotos-preview" id="cl-fotos-preview"></div><p class="qe-foto-nota">No celular, escolha da galeria; no PC, dos arquivos. Quando o WhatsApp abrir, toque no clipe de anexo e envie essas mesmas fotos na conversa.</p>',true)
+      + '</div>'
+      + '<label class="qe-check"><input id="cl-confirmo" type="checkbox" required /><span>Confirmo que o anúncio é real e autorizo a divulgação do meu nome e WhatsApp no anúncio aprovado.</span></label>'
+      + '<div class="qe-error" id="cl-error" role="alert"></div>'
+      + '<button type="submit" class="cl-btn qe-send">💬 Enviar para aprovação pelo WhatsApp</button>'
+      + '<button type="button" class="cl-btn cl-btn-guia" data-cl-voltar="1">Voltar aos Classificados</button>'
+      + '</form>'
+      + '<p class="cl-footer">ACHEI EM CROATÁ • Anúncio grátis por 15 dias, com aprovação</p>'
+      + '</section>';
+    var waInput=document.getElementById('cl-whatsapp');
+    if(waInput)waInput.addEventListener('blur',function(){var f=clFormatarWhatsApp(waInput.value);if(f)waInput.value=f;});
+    var fotosInput=document.getElementById('cl-fotos'), preview=document.getElementById('cl-fotos-preview');
+    if(fotosInput&&preview)fotosInput.addEventListener('change',function(){
+      preview.innerHTML='';
+      Array.prototype.slice.call(fotosInput.files||[],0,3).forEach(function(file){
+        if(file.type.indexOf('image/')!==0)return;
+        var img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='Foto escolhida do anúncio';preview.appendChild(img);
+      });
+    });
+    var form=document.getElementById('cl-form');
+    if(form)form.addEventListener('submit',function(event){
+      event.preventDefault();
+      function v(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+      var whatsapp=clFormatarWhatsApp(v('cl-whatsapp'));
+      var fotos=fotosInput?Array.prototype.slice.call(fotosInput.files||[]):[];
+      var faltando=[];
+      if(!v('cl-categoria'))faltando.push('categoria');
+      if(!v('cl-titulo'))faltando.push('título do anúncio');
+      if(!v('cl-bairro'))faltando.push('bairro');
+      if(!v('cl-descricao'))faltando.push('descrição');
+      if(!v('cl-nome'))faltando.push('seu nome');
+      if(!whatsapp)faltando.push('WhatsApp com DDD (10 ou 11 dígitos)');
+      if(fotos.length>3)faltando.push('no máximo 3 fotos');
+      if(fotos.some(function(f){return f.type.indexOf('image/')!==0;}))faltando.push('fotos só em imagem');
+      var confirmo=document.getElementById('cl-confirmo');
+      if(!confirmo||!confirmo.checked)faltando.push('confirmar que o anúncio é real');
+      var erro=document.getElementById('cl-error');
+      if(faltando.length){
+        erro.textContent='Confira: '+faltando.join(', ')+'.';
+        erro.classList.add('show');erro.scrollIntoView({behavior:'smooth',block:'center'});return;
+      }
+      erro.classList.remove('show');
+      var preco=v('cl-preco')||(v('cl-categoria')==='Doações'?'Grátis / Doação':'A combinar');
+      var linhas=[
+        'Olá! Quero anunciar nos Classificados do ACHEI EM CROATÁ.','',
+        'CLASSIFICADOS — ACHEI EM CROATÁ','',
+        'Categoria: '+v('cl-categoria'),
+        'Título do anúncio: '+v('cl-titulo'),
+        'Preço: '+preco,
+        'Descrição: '+v('cl-descricao'),
+        'Bairro: '+v('cl-bairro'),
+        'Nome de quem anuncia: '+v('cl-nome'),
+        'WhatsApp de quem anuncia: '+whatsapp,
+        'Fotos: '+(fotos.length?'vou anexar '+fotos.length+' foto(s) aqui no WhatsApp em seguida':'—'),'',
+        'Confirmo que o anúncio é real e autorizo a divulgação do meu nome e WhatsApp no anúncio aprovado.',
+        'Sei que o anúncio é grátis por 15 dias e só aparece depois da conferência e aprovação.'
+      ];
+      window.open('https://wa.me/5588988788133?text='+encodeURIComponent(linhas.join('\n')),'_blank','noopener');
+    });
+  }
+  function openAnunciar(){
+    if(current && current.screen === "anunciar"){ window.scrollTo(0,0); return; }
+    if(typeof syncSearch === "function") syncSearch("");
+    navigate({screen:"anunciar"}, true);
+  }
 
   function qeDateLabel(value){
     var d=clDate(value); return d?d.toLocaleDateString("pt-BR"):(value||"");
@@ -2602,14 +2704,20 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
       + '<form class="qe-form" id="qe-form" novalidate><div class="qe-grid">'
       + qeField('qe-cidade','Cidade','<input id="qe-cidade" type="text" value="Croatá" autocomplete="address-level2" />')
       + qeField('qe-empresa','Nome da empresa <span class="qe-required">*</span>','<input id="qe-empresa" type="text" required autocomplete="organization" placeholder="Ex.: Loja Exemplo" />')
-      + qeField('qe-categoria','Categoria / ramo','<input id="qe-categoria" type="text" placeholder="Ex.: Beleza, Mercado, Oficina…" />')
+      + qeField('qe-categoria','Categoria / ramo <span class="qe-required">*</span>','<select id="qe-categoria" required><option value="">Escolha a categoria</option>'
+        + CATEGORIAS.map(function(c){return '<option value="'+esc(c.name)+'">'+esc(c.name)+'</option>';}).join('')
+        + '<option value="__outra__">Outra categoria (digitar)…</option></select>')
+      + '<div class="qe-field" id="qe-categoria-outra-wrap" hidden><label for="qe-categoria-outra">Digite a categoria</label><input id="qe-categoria-outra" type="text" placeholder="Nome da categoria" /></div>'
       + qeField('qe-responsavel','Responsável <span class="qe-required">*</span>','<input id="qe-responsavel" type="text" required autocomplete="name" placeholder="Seu nome" />')
       + qeField('qe-whatsapp','WhatsApp da empresa <span class="qe-required">*</span>','<input id="qe-whatsapp" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(88) 90000-0000" />')
       + qeField('qe-instagram','Instagram','<input id="qe-instagram" type="text" placeholder="@suaempresa" />')
-      + qeField('qe-endereco','Endereço e bairro','<input id="qe-endereco" type="text" autocomplete="street-address" placeholder="Rua, número, bairro" />',true)
+      + qeField('qe-endereco','Endereço','<input id="qe-endereco" type="text" autocomplete="street-address" placeholder="Rua, número" />')
+      + qeField('qe-bairro','Bairro','<input id="qe-bairro" type="text" placeholder="Ex.: Centro" />')
       + qeField('qe-horario','Horário de funcionamento','<input id="qe-horario" type="text" placeholder="Ex.: Seg a Sáb, 8h às 18h" />')
       + qeField('qe-plano','Plano','<select id="qe-plano"><option>Essencial — R$ 19,90/mês</option><option>Destaque — R$ 29,90/mês</option></select>')
       + qeField('qe-descricao','Descrição curta','<textarea id="qe-descricao" placeholder="O que sua empresa oferece?"></textarea>',true)
+      + qeField('qe-foto','Foto da fachada (opcional)','<input id="qe-foto" type="file" accept="image/*,.heic,.heif" /><img id="qe-foto-preview" class="qe-foto-preview" alt="Prévia da foto da fachada" hidden /><p class="qe-foto-nota">Escolha a foto aqui para conferir. Quando o WhatsApp abrir, toque no clipe de anexo e envie essa mesma foto na conversa.</p>')
+      + qeField('qe-logo','Logomarca (opcional)','<input id="qe-logo" type="file" accept="image/*,.heic,.heif" /><img id="qe-logo-preview" class="qe-foto-preview logo" alt="Prévia da logomarca" hidden /><p class="qe-foto-nota">Se tiver logomarca, escolha aqui e anexe também no WhatsApp, do mesmo jeito.</p>')
       + qeField('qe-inicio','Início do contrato','<input id="qe-inicio" type="date" />')
       + qeField('qe-fim','Fim do contrato','<input id="qe-fim" type="date" />')
       + '</div>'
@@ -2620,6 +2728,25 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
       + '</form>'
       + '<p class="cl-footer">ACHEI EM CROATÁ • Sua empresa vista por Croatá inteira</p>'
       + '</section>';
+    var catSel=document.getElementById('qe-categoria'), catOutraWrap=document.getElementById('qe-categoria-outra-wrap'), catOutra=document.getElementById('qe-categoria-outra');
+    if(catSel&&catOutraWrap){ var syncCat=function(){ var outra=catSel.value==='__outra__'; catOutraWrap.hidden=!outra; if(catOutra)catOutra.required=outra; }; catSel.addEventListener('change',syncCat); syncCat(); }
+    function qeFormatarWhatsApp(valor){
+      var n=String(valor||'').replace(/\D/g,'');
+      if((n.length===12||n.length===13)&&n.indexOf('55')===0)n=n.slice(2);
+      if(n.length===11)return '('+n.slice(0,2)+') '+n.slice(2,7)+'-'+n.slice(7);
+      if(n.length===10)return '('+n.slice(0,2)+') '+n.slice(2,6)+'-'+n.slice(6);
+      return '';
+    }
+    var waInput=document.getElementById('qe-whatsapp');
+    if(waInput)waInput.addEventListener('blur',function(){var f=qeFormatarWhatsApp(waInput.value);if(f)waInput.value=f;});
+    [['qe-foto','qe-foto-preview'],['qe-logo','qe-logo-preview']].forEach(function(par){
+      var input=document.getElementById(par[0]), preview=document.getElementById(par[1]);
+      if(input&&preview) input.addEventListener('change',function(){
+        var file=input.files&&input.files[0];
+        if(file&&file.type.indexOf('image/')===0){ preview.src=URL.createObjectURL(file); preview.hidden=false; }
+        else { preview.removeAttribute('src'); preview.hidden=true; }
+      });
+    });
     var inicio=document.getElementById('qe-inicio'), fim=document.getElementById('qe-fim');
     if(inicio&&fim){ inicio.addEventListener('change',function(){ if(inicio.value&&!fim.value) fim.value=qePlusOneMonth(inicio.value); }); }
     var form=document.getElementById('qe-form');
@@ -2627,9 +2754,12 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
       event.preventDefault();
       function v(id){var el=document.getElementById(id);return el?el.value.trim():"";}
       var faltando=[];
+      var categoriaEscolhida=v('qe-categoria')==='__outra__'?v('qe-categoria-outra'):v('qe-categoria');
       if(!v('qe-empresa')) faltando.push('nome da empresa');
+      if(!categoriaEscolhida) faltando.push('categoria');
       if(!v('qe-responsavel')) faltando.push('responsável');
-      if(!v('qe-whatsapp')) faltando.push('WhatsApp da empresa');
+      var whatsappFormatado=qeFormatarWhatsApp(v('qe-whatsapp'));
+      if(!whatsappFormatado) faltando.push('WhatsApp da empresa com DDD (10 ou 11 dígitos)');
       var erro=document.getElementById('qe-error');
       if(faltando.length){
         erro.textContent='Falta preencher: '+faltando.join(', ')+'. Complete esses campos para enviar.';
@@ -2643,13 +2773,16 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
         'FICHA DE INSCRIÇÃO — GUIA ACHEI','',
         'Cidade: '+(v('qe-cidade')||'Croatá'),
         'Nome da empresa: '+v('qe-empresa'),
-        'Categoria/ramo: '+(v('qe-categoria')||'—'),
+        'Categoria/ramo: '+(categoriaEscolhida||'—'),
         'Responsável: '+v('qe-responsavel'),
-        'WhatsApp da empresa: '+v('qe-whatsapp'),
-        'Instagram: '+(v('qe-instagram')||'—'),
-        'Endereço e bairro: '+(v('qe-endereco')||'—'),
+        'WhatsApp da empresa: '+whatsappFormatado,
+        'Instagram: '+((function(s){s=s.replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?#].*$/,'').replace(/^@/,'').replace(/\s+/g,'');return s?'@'+s:'—';})(v('qe-instagram'))),
+        'Endereço: '+(v('qe-endereco')||'—'),
+        'Bairro: '+(v('qe-bairro')||'—'),
         'Horário de funcionamento: '+(v('qe-horario')||'—'),
         'Descrição curta: '+(v('qe-descricao')||'—'),
+        'Foto da fachada: '+(document.getElementById('qe-foto')&&document.getElementById('qe-foto').files.length?'vou anexar aqui no WhatsApp em seguida':'—'),
+        'Logomarca: '+(document.getElementById('qe-logo')&&document.getElementById('qe-logo').files.length?'vou anexar aqui no WhatsApp em seguida':'—'),
         'Plano: '+v('qe-plano')+' (Pix, sem fidelidade)',
         'Início do contrato: '+(qeDateLabel(v('qe-inicio'))||'—'),
         'Fim do contrato: '+(qeDateLabel(v('qe-fim'))||'—'),'',
@@ -2667,7 +2800,7 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
   function syncGuiaTabs(){
     var tabs = document.getElementById("guia-tabs");
     if(!tabs) return;
-    var telaAtual = current && current.screen === "classificados" ? "classificados" :
+    var telaAtual = current && (current.screen === "classificados" || current.screen === "anunciar") ? "classificados" :
       current && current.screen === "entrar" ? "entrar" : "guia";
     tabs.querySelectorAll("[data-guia-tab]").forEach(function(button){
       var active = button.getAttribute("data-guia-tab") === telaAtual;
@@ -2704,6 +2837,10 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
       if(typeof stopCarousel === "function") stopCarousel();
       if(typeof renderDetail === "function") renderDetail();
       renderClassificados();
+    } else if(current && current.screen === "anunciar"){
+      if(typeof stopCarousel === "function") stopCarousel();
+      if(typeof renderDetail === "function") renderDetail();
+      renderAnunciar();
     } else if(current && current.screen === "entrar"){
       if(typeof stopCarousel === "function") stopCarousel();
       if(typeof renderDetail === "function") renderDetail();
@@ -2746,6 +2883,14 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
       if(input) input.focus();
       return;
     }
+    if(event.target.closest("[data-cl-anunciar]")){
+      openAnunciar();
+      return;
+    }
+    if(event.target.closest("[data-cl-voltar]")){
+      navigate({screen:"classificados"}, true);
+      return;
+    }
     if(event.target.closest("[data-cl-home]") && typeof goHome === "function"){
       goHome();
     }
@@ -2768,6 +2913,11 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
 
   if(window.location.hash === "#entrar" && current.screen === "home"){
     current = {screen:"entrar"};
+    try{ history.replaceState({view:current,depth:0},""); }catch(e){}
+    render();
+  }
+  if(window.location.hash === "#anunciar" && current.screen === "home"){
+    current = {screen:"anunciar"};
     try{ history.replaceState({view:current,depth:0},""); }catch(e){}
     render();
   }
