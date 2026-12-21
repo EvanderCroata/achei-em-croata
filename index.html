@@ -1654,6 +1654,7 @@ function showAdminList(){
   adminEditingId=null;
   adminShell('<div class="admin-head"><h2>Editar empresas</h2><span class="spacer"></span>'
     +'<button type="button" class="admin-btn primary" data-admin="new">Nova empresa</button>'
+    +'<button type="button" class="admin-btn primary" data-admin="classificados">📣 Classificados: aprovar no dashboard</button>'
     +'<button type="button" class="admin-btn" data-admin="cat-manage">Categorias</button>'
     +'<button type="button" class="admin-btn" data-admin="categories">Fotos das categorias</button>'
     +'<button type="button" class="admin-btn" data-admin="logout">Sair</button>'
@@ -1663,6 +1664,26 @@ function showAdminList(){
     +'<div id="admin-rows">'+adminListRows("")+"</div>");
   var inp=document.getElementById("admin-search");
   inp.addEventListener("input",function(){document.getElementById("admin-rows").innerHTML=adminListRows(inp.value);});
+}
+function showAdminClassificados(){
+  adminShell('<div class="admin-head"><h2>Classificados pendentes</h2><span class="spacer"></span>'
+    +'<button type="button" class="admin-btn" data-admin="list">Voltar</button>'
+    +'<button type="button" class="admin-btn" data-admin="close">Fechar</button></div>'
+    +'<p class="admin-sub">Confira o anúncio e toque em <b>Aprovar e publicar</b>: ele aparece direto nos Classificados por 15 dias grátis, sem subir arquivo.</p>'
+    +'<div id="admin-cl-rows"><p class="admin-sub">Carregando…</p></div>');
+  sb.from("classificados").select("*").eq("status","pendente").order("criado_em",{ascending:true}).then(function(res){
+    var box=document.getElementById("admin-cl-rows");if(!box)return;
+    if(res.error){box.innerHTML='<p class="admin-error">Não carregou. Confira se o código do Supabase dos Classificados já foi rodado.</p>';return;}
+    if(!res.data.length){box.innerHTML='<p class="admin-sub">Nenhum anúncio pendente agora. 🎉</p>';return;}
+    box.innerHTML=res.data.map(function(r){
+      var foto=(r.fotos&&r.fotos[0])||"";
+      return '<div class="admin-row">'+(foto?'<img src="'+esc(foto)+'" alt="Foto do anúncio" style="width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none">':"")
+        +'<div class="info"><span class="nm">'+esc(r.titulo)+' · '+esc(r.preco)+'</span>'
+        +'<span class="ct">'+esc(r.categoria)+' · '+esc(r.bairro)+' · '+esc(r.nome)+' · '+esc(r.whatsapp)+'<br>'+esc(r.descricao)+'</span></div>'
+        +'<button type="button" class="admin-btn primary" data-admin="cl-aprovar" data-id="'+r.id+'">✅ Aprovar e publicar</button>'
+        +'<button type="button" class="admin-btn danger" data-admin="cl-recusar" data-id="'+r.id+'">Recusar</button></div>';
+    }).join("");
+  }).catch(function(){var box=document.getElementById("admin-cl-rows");if(box)box.innerHTML='<p class="admin-error">Sem conexão agora. Tente de novo.</p>';});
 }
 function categoriaSlug(name){return normalize(name).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");}
 function showAdminCategories(){
@@ -2195,6 +2216,22 @@ adminRoot.addEventListener("click",function(e){
       loadEmpresas().then(function(){showAdminList();toast("Empresa excluída.");});
     });
   }
+  else if(a==="classificados"){showAdminClassificados();}
+  else if(a==="cl-aprovar"){
+    var agora=new Date(),expira=new Date(agora.getTime()+15*24*60*60*1000);
+    sb.from("classificados").update({status:"aprovado",publicado_em:agora.toISOString(),expira_em:expira.toISOString()}).eq("id",el.getAttribute("data-id")).then(function(res){
+      if(res.error){window.alert("Não aprovou: "+res.error.message);return;}
+      if(window.clCarregarAprovados)window.clCarregarAprovados();
+      showAdminClassificados();toast("Anúncio aprovado e publicado nos Classificados! 🎉");
+    });
+  }
+  else if(a==="cl-recusar"){
+    if(!window.confirm("Recusar e excluir este anúncio pendente?"))return;
+    sb.from("classificados").delete().eq("id",el.getAttribute("data-id")).then(function(res){
+      if(res.error){window.alert("Não excluiu: "+res.error.message);return;}
+      showAdminClassificados();toast("Anúncio recusado e excluído.");
+    });
+  }
   else if(a==="logout"){
     var done=function(){adminSession=null;closeAdmin();loadEmpresas();toast("Você saiu do Admin.");};
     if(sb)sb.auth.signOut().then(done,done);else done();
@@ -2283,6 +2320,7 @@ b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})
 
 <!-- Abertura: logo centralizada no círculo do slogan -->
 <style>
+#splash-achei{display:none!important}
 .splash-logo-img{left:50.8%!important;width:68%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;box-sizing:border-box!important;padding:10%!important;border-radius:50%!important;clip-path:circle(50% at 50% 50%)!important;background:radial-gradient(circle at 50% 38%,#0a4fd6,#003399 62%,#001f66)!important;box-shadow:0 14px 34px rgba(0,0,0,.38)}
 </style>
 
@@ -2474,6 +2512,17 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
   var anunciarUrl = "https://wa.me/5588988788133?text=" + encodeURIComponent(fichaAnuncio);
 
   var clQuery = "";
+  var sbCl=null;try{if(window.supabase&&window.supabase.createClient)sbCl=window.supabase.createClient("https://hbrtacccyamatgiitppt.supabase.co","sb_publishable_Qghj7syzXCCXuO6g1vUYAw_Br1KL8fA");}catch(e){sbCl=null;}
+  function clCarregarAprovados(){
+    if(!sbCl)return;
+    sbCl.from("classificados").select("*").eq("status","aprovado").order("publicado_em",{ascending:false}).then(function(res){
+      if(res.error||!res.data)return;
+      CLASSIFICADOS=res.data.map(function(r){return {id:r.id,category:r.categoria,title:r.titulo,price:r.preco,description:r.descricao,neighborhood:r.bairro,sellerName:r.nome,whatsapp:r.whatsapp,photoUrl:(r.fotos&&r.fotos[0])||"",photos:r.fotos||[],publishedAt:(r.publicado_em||"").slice(0,10),expiresAt:(r.expira_em||"").slice(0,10),featured:false};});
+      if(typeof render==="function")render();
+    }).catch(function(){});
+  }
+  window.clCarregarAprovados=clCarregarAprovados;
+  setTimeout(clCarregarAprovados,600);
   var clCategory = "";
   var renderGuiaOriginal = render;
 
@@ -2533,7 +2582,7 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
     var published = clDateLabel(ad.publishedAt);
     var expires = clDateLabel(ad.expiresAt);
     var html = '<article class="cl-card">';
-    if(/^https?:\/\//i.test(photo)){
+    if(/^(https?:\/\/|data:image\/)/i.test(photo)){
       html += '<img class="cl-card-photo" src="' + clEsc(photo) + '" alt="Foto do anúncio ' + clEsc(ad.title) + '" loading="lazy" />';
     }
     html += '<div class="cl-card-body"><div class="cl-card-top">'
@@ -2632,6 +2681,12 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
   }
 
 
+  var BAIRROS_OPCOES=["Canaã","Caroba","Centro","Cristo Rei","Nossa Senhora das Dores","São Sebastião","Barra do Sotero","Betânia","Lagoa da Cruz","Repartição","Santa Tereza","São Roque","Vista Alegre"];
+  function bairroSelect(id,required){
+    return '<select id="'+id+'"'+(required?' required':'')+'><option value="">Escolha o bairro / localidade</option>'
+      +BAIRROS_OPCOES.map(function(b){return '<option value="'+clEsc(b)+'">'+clEsc(b)+'</option>';}).join('')
+      +'<option value="Zona rural">Zona rural</option></select>';
+  }
   function clFormatarWhatsApp(valor){
     var n=String(valor||'').replace(/\D/g,'');
     if((n.length===12||n.length===13)&&n.indexOf('55')===0)n=n.slice(2);
@@ -2643,7 +2698,7 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
     app.innerHTML = '<section class="cl-sheet" aria-label="Anunciar nos Classificados">'
       + '<p class="cl-kicker">CLASSIFICADOS • ACHEI EM CROATÁ</p>'
       + '<h1 class="cl-title">Quero anunciar</h1>'
-      + '<p class="cl-sub">Preencha o anúncio e escolha as fotos do produto ou serviço. Ao enviar, o WhatsApp abre com a ficha pronta para você anexar as fotos. <strong>O anúncio só aparece nos Classificados depois da conferência e aprovação.</strong> Sem cadastro e sem login.</p>'
+      + '<p class="cl-sub">Preencha o anúncio e escolha as fotos do produto ou serviço. Ao enviar, o anúncio e as fotos ficam salvos e caem para conferência. <strong>O anúncio só aparece nos Classificados depois da conferência e aprovação.</strong> Sem cadastro e sem login.</p>'
       + '<div class="cl-info"><span>✅ Grátis por 15 dias</span><span>👀 Só com aprovação</span><span>📷 Até 3 fotos</span><span>✔️ Só anúncio real</span></div>'
       + '<form class="qe-form" id="cl-form" novalidate><div class="qe-grid">'
       + qeField('cl-categoria','Categoria <span class="qe-required">*</span>','<select id="cl-categoria" required><option value="">Escolha a categoria</option>'
@@ -2651,7 +2706,7 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
         + '</select>')
       + qeField('cl-titulo','Título do anúncio <span class="qe-required">*</span>','<input id="cl-titulo" type="text" required placeholder="Ex.: Moto Honda Fan 125 — 2018" />')
       + qeField('cl-preco','Preço','<input id="cl-preco" type="text" placeholder="Ex.: R$ 8.500, a combinar ou doação" />')
-      + qeField('cl-bairro','Bairro <span class="qe-required">*</span>','<input id="cl-bairro" type="text" required placeholder="Ex.: Centro" />')
+      + qeField('cl-bairro','Bairro / localidade <span class="qe-required">*</span>',bairroSelect('cl-bairro',true))
       + qeField('cl-descricao','Descrição <span class="qe-required">*</span>','<textarea id="cl-descricao" required placeholder="Conte o estado do produto ou como é o serviço"></textarea>',true)
       + qeField('cl-nome','Seu nome <span class="qe-required">*</span>','<input id="cl-nome" type="text" required autocomplete="name" placeholder="Nome de quem anuncia" />')
       + qeField('cl-whatsapp','Seu WhatsApp <span class="qe-required">*</span>','<input id="cl-whatsapp" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(88) 90000-0000" />')
@@ -2659,7 +2714,7 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
       + '</div>'
       + '<label class="qe-check"><input id="cl-confirmo" type="checkbox" required /><span>Confirmo que o anúncio é real e autorizo a divulgação do meu nome e WhatsApp no anúncio aprovado.</span></label>'
       + '<div class="qe-error" id="cl-error" role="alert"></div>'
-      + '<button type="submit" class="cl-btn qe-send">💬 Enviar para aprovação pelo WhatsApp</button>'
+      + '<button type="submit" class="cl-btn qe-send">📣 Enviar anúncio para aprovação</button>'
       + '<button type="button" class="cl-btn cl-btn-guia" data-cl-voltar="1">Voltar aos Classificados</button>'
       + '</form>'
       + '<p class="cl-footer">ACHEI EM CROATÁ • Anúncio grátis por 15 dias, com aprovação</p>'
@@ -2712,7 +2767,23 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
         'Confirmo que o anúncio é real e autorizo a divulgação do meu nome e WhatsApp no anúncio aprovado.',
         'Sei que o anúncio é grátis por 15 dias e só aparece depois da conferência e aprovação.'
       ];
-      window.open('https://wa.me/5588988788133?text='+encodeURIComponent(linhas.join('\n')),'_blank','noopener');
+      var btn=form.querySelector('button[type="submit"]');if(btn){btn.disabled=true;btn.textContent='Enviando anúncio e fotos…';}
+      function fotoData(file){return prepareImage(file,false).then(function(prep){return new Promise(function(ok){var rd=new FileReader();rd.onload=function(){ok(String(rd.result||''));};rd.onerror=function(){ok('');};rd.readAsDataURL(prep.blob);});}).catch(function(){return '';});}
+      Promise.all(fotos.map(fotoData)).then(function(fotosData){
+        fotosData=fotosData.filter(Boolean);
+        if(!sbCl)throw new Error('sem banco');
+        return sbCl.from('classificados').insert({categoria:v('cl-categoria'),titulo:v('cl-titulo'),preco:preco,descricao:v('cl-descricao'),bairro:v('cl-bairro'),nome:v('cl-nome'),whatsapp:whatsapp,fotos:fotosData,status:'pendente'});
+      }).then(function(res){
+        if(res&&res.error)throw res.error;
+        linhas.push('','✅ O anúncio já ficou salvo no app, aguardando aprovação no Admin.');
+        app.innerHTML='<section class="cl-sheet"><p class="cl-kicker">CLASSIFICADOS • ACHEI EM CROATÁ</p><h1 class="cl-title">Anúncio enviado! ✅</h1><p class="cl-sub">Seu anúncio e as fotos ficaram salvos e caíram para conferência. Assim que for aprovado, ele aparece nos Classificados por 15 dias grátis.</p><div class="cl-actions"><a class="cl-btn cl-btn-anunciar" target="_blank" rel="noopener" href="https://wa.me/5588988788133?text='+encodeURIComponent(linhas.join('\n'))+'">Avisar no WhatsApp</a><button type="button" class="cl-btn cl-btn-guia" data-cl-voltar="1">Voltar aos Classificados</button></div></section>';
+        window.scrollTo(0,0);
+      }).catch(function(){
+        if(btn){btn.disabled=false;btn.textContent='📣 Enviar anúncio para aprovação';}
+        erro.textContent='Não consegui salvar o anúncio agora. Confira a internet e tente de novo — ou envie a ficha pelo WhatsApp que abriu.';
+        erro.classList.add('show');
+        window.open('https://wa.me/5588988788133?text='+encodeURIComponent(linhas.join('\n')),'_blank','noopener');
+      });
     });
   }
   function openAnunciar(){
@@ -2753,7 +2824,7 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
       + qeField('qe-whatsapp','WhatsApp da empresa <span class="qe-required">*</span>','<input id="qe-whatsapp" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(88) 90000-0000" />')
       + qeField('qe-instagram','Instagram','<input id="qe-instagram" type="text" placeholder="@suaempresa" />')
       + qeField('qe-endereco','Endereço','<input id="qe-endereco" type="text" autocomplete="street-address" placeholder="Rua, número" />')
-      + qeField('qe-bairro','Bairro','<input id="qe-bairro" type="text" placeholder="Ex.: Centro" />')
+      + qeField('qe-bairro','Bairro / localidade',bairroSelect('qe-bairro',false))
       + qeField('qe-horario','Horário de funcionamento','<input id="qe-horario" type="text" placeholder="Ex.: Seg a Sáb, 8h às 18h" />')
       + qeField('qe-plano','Plano','<select id="qe-plano"><option>Essencial — R$ 19,90/mês</option><option>Destaque — R$ 29,90/mês</option></select>')
       + qeField('qe-descricao','Descrição curta','<textarea id="qe-descricao" placeholder="O que sua empresa oferece?"></textarea>',true)
