@@ -262,6 +262,8 @@ footer .f-brand .amber{color:var(--amber-deep)}
 .photo-split .half.fachada-vazia strong{font-size:.82rem;line-height:1.25}
 .photo-split .rotulo{position:absolute;left:.45rem;bottom:.45rem;background:rgba(0,32,96,.88);color:#fff;font-size:.68rem;font-weight:700;padding:.18rem .5rem;border-radius:999px}
 .photo-split .half.secretario{border-left:3px solid #ff7a00}
+.photo-frame img.secretario-inteiro{object-fit:contain;background:linear-gradient(160deg,#003399,#001f66)}
+.photo-split .half.secretario img{object-fit:contain;background:#eaf1ff}
 .slide-btn.has-logo{background:linear-gradient(160deg,#fff8e6,#ffe9b8)}
 .slide-btn img.logo-main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;padding:.3rem;box-sizing:border-box}
 .slide-btn img.photo-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
@@ -1104,7 +1106,7 @@ function photoFrame(b,tall){
         +'<div class="half secretario"><img src="'+esc(b.secretariaFoto.trim())+'" alt="Foto de '+esc(b.ownerName||"secretário(a)")+'" loading="lazy" /><span class="rotulo">Secretário(a)</span></div></div>';
     }else{
       /* Sem foto da fachada: so a foto do secretario(a), inteira. */
-      inner='<img class="photo-cover" style="object-position:top center" src="'+esc(b.secretariaFoto.trim())+'" alt="Foto de '+esc(b.ownerName||"secretário(a)")+'" loading="lazy" />';
+      inner='<img class="photo-cover secretario-inteiro" src="'+esc(b.secretariaFoto.trim())+'" alt="Foto de '+esc(b.ownerName||"secretário(a)")+'" loading="lazy" />';
     }
   }
   else if((b.logoUrl||"").trim()){cls+=" has-logo";inner='<img class="logo-main" src="'+esc(b.logoUrl.trim())+'" alt="Logomarca de '+esc(b.name)+'" loading="lazy" />';}
