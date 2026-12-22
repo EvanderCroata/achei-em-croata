@@ -753,7 +753,7 @@ html[data-theme="dark"] header.banner .veil{background:linear-gradient(180deg,rg
 .splash-chips-orbit{animation-duration:36s;animation-delay:1.2s}
 .splash-chip-face{animation-duration:36s;animation-delay:1.2s}
 .splash-slogan{animation-delay:2.5s;animation-duration:.8s}
-</style>
+.cl-galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.cl-galeria .cl-card-photo{flex:0 0 100%;scroll-snap-align:start;object-fit:contain;background:#0b3fa8}</style>
 
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -1581,6 +1581,7 @@ var SUPABASE_KEY="sb_publishable_Hp3nGQYcbObITrvYufVgWQ_o98H3R24";
 var sb=null,adminSession=null,ADMIN_EMPRESAS=null,adminEditingId=null;
 try{if(window.supabase&&window.supabase.createClient)sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}catch(e){sb=null;}
 function parsePhotos(v){if(Array.isArray(v))return v.filter(Boolean);try{var a=JSON.parse(v||"[]");return Array.isArray(a)?a.filter(function(x){return typeof x==="string"&&x.trim();}):[];}catch(e){return[];}}
+function aplicarFotoJHCell(lista){return (lista||[]).map(function(b){if(String(b.name||"").trim().toLowerCase()==="jh cell"){b.photoUrl="icons/jhcell-fachada.jpg";}return b;});}
 function mapEmpresa(r){return{_id:r.id,name:r.name||"",category:r.category||"",address:r.address||"",neighborhood:r.neighborhood||"",phone:r.phone||"",instagram:r.instagram||"",hours:r.hours||"",description:r.description||"",promotions:r.promotions||"",email:r.email||"",website:r.website||"",ownerName:r.owner_name||"",driverWhatsapp:r.driver_whatsapp||"",vehicleType:r.vehicle_type||"",logoUrl:r.logo_url||"",photoUrl:r.photo_url||"",photos:parsePhotos(r.photos),featured:!!r.featured,active:r.active!==false};}
 function loadEmpresas(){
   if(!sb)return Promise.resolve(false);
@@ -1590,7 +1591,7 @@ function loadEmpresas(){
     if(res.error||!res.data||!res.data.length)throw res.error||new Error("sem dados");
     var all=res.data.map(mapEmpresa);
     ADMIN_EMPRESAS=all;
-    EMPRESAS=aplicarSecretariasOficiais(aplicarStudioEllyda(all.filter(function(b){return b.active;})));
+    EMPRESAS=aplicarFotoJHCell(aplicarSecretariasOficiais(aplicarStudioEllyda(all.filter(function(b){return b.active;}))));
     render();
     return true;
   }).catch(function(){return false;}); /* offline/erro: mantém a lista embutida */
@@ -2329,7 +2330,7 @@ b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})
 <!-- Abertura: logo centralizada no círculo do slogan -->
 <style>
 
-.splash-logo-img{left:50.8%!important;width:68%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;box-sizing:border-box!important;padding:10%!important;border-radius:50%!important;clip-path:circle(50% at 50% 50%)!important;background:radial-gradient(circle at 50% 38%,#0a4fd6,#003399 62%,#001f66)!important;box-shadow:0 14px 34px rgba(0,0,0,.38)}
+.splash-logo-img{left:50%!important;width:62%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;box-sizing:border-box!important;padding:0!important;border-radius:0!important;clip-path:none!important;background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
 </style>
 
 <!-- Quadradinho "Sua empresa aqui!" preenchendo o espaço vazio das categorias -->
@@ -2586,12 +2587,17 @@ html[data-theme="dark"] .qe-field input,html[data-theme="dark"] .qe-field select
   }
   function clAdCard(ad){
     var whats = clSellerWhatsApp(ad);
-    var photo = String(ad.photoUrl || "").trim();
+    var fotos=(Array.isArray(ad.photos)?ad.photos:[]).map(function(f){return String(f||"").trim();}).filter(function(f){return /^(https?:\/\/|data:image\/)/i.test(f);});
+    if(!fotos.length&&String(ad.photoUrl||"").trim())fotos=[String(ad.photoUrl).trim()];
     var published = clDateLabel(ad.publishedAt);
     var expires = clDateLabel(ad.expiresAt);
     var html = '<article class="cl-card">';
-    if(/^(https?:\/\/|data:image\/)/i.test(photo)){
-      html += '<img class="cl-card-photo" src="' + clEsc(photo) + '" alt="Foto do anúncio ' + clEsc(ad.title) + '" loading="lazy" />';
+    if(fotos.length===1){
+      html += '<img class="cl-card-photo" src="' + clEsc(fotos[0]) + '" alt="Foto do anúncio ' + clEsc(ad.title) + '" loading="lazy" />';
+    }else if(fotos.length>1){
+      html += '<div class="cl-galeria" aria-label="'+fotos.length+' fotos do anúncio, deslize para ver">'
+        + fotos.map(function(f,i){return '<img class="cl-card-photo" src="'+clEsc(f)+'" alt="Foto '+(i+1)+' de '+fotos.length+' do anúncio '+clEsc(ad.title)+'" loading="lazy" />';}).join('')
+        + '</div><p class="cl-meta" style="text-align:center">📷 '+fotos.length+' fotos — deslize para ver todas</p>';
     }
     html += '<div class="cl-card-body"><div class="cl-card-top">'
       + (ad.featured ? '<span class="cl-badge cl-badge-destaque">Destaque</span>' : '')
